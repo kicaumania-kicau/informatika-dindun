@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika Kelas X: Data, Informasi, dan Validasinya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e5edff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            purple: '#6366f1',
+                            indigo: '#4f46e5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .bar-transition {
+            transition: height 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid me-2 fa-laptop-code text-blue-400 text-xl"></i>
+            <span class="font-bold text-lg tracking-wide">INFORMATIKA X</span>
+        </div>
+        <button id="mobileMenuBtn" class="p-2 text-slate-300 hover:text-white focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out w-72 bg-slate-900 text-slate-300 flex flex-col z-40 md:sticky md:top-0 md:h-screen shadow-xl">
+        <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white tracking-wide text-sm">INFORMATIKA X</h1>
+                <p class="text-xs text-slate-400">TP 2026/2027 Ganjil</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto p-4 space-y-1 text-sm font-medium">
+            <div class="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Modul Utama</div>
+            
+            <a href="#pendahuluan" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-book-open w-6 text-blue-400"></i>
+                <span>Pendahuluan & Apersepsi</span>
+            </a>
+
+            <a href="#pertanyaan-pemantik" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-lightbulb w-6 text-amber-400"></i>
+                <span>Pertanyaan Pemantik</span>
+            </a>
+
+            <a href="#bab1" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-database w-6 text-emerald-400"></i>
+                <span>Bab 1: Data & Validasi</span>
+            </a>
+
+            <a href="#berpikir-komputasional" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-brain w-6 text-purple-400"></i>
+                <span>Berpikir Komputasional</span>
+            </a>
+
+            <a href="#bab2" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-code-branch w-6 text-pink-400"></i>
+                <span>Bab 2: Algoritma & Struktur</span>
+            </a>
+
+            <div class="pt-4 px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Laboratorium & Kuis</div>
+            
+            <a href="#lab-simulasi" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-flask w-6 text-cyan-400"></i>
+                <span>Simulasi Interactive Studio</span>
+            </a>
+
+            <a href="#kuis-interaktif" onclick="setActiveNav(this)" class="nav-item flex items-center px-4 py-3 rounded-xl transition duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-circle-check w-6 text-emerald-400"></i>
+                <span>Kuis & Evaluasi Mandiri</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800 text-xs text-slate-400 text-center">
+            Kurikulum Merdeka Informatika X<br>
+            <span class="text-slate-400">Tahun Pelajaran 2026/2027</span>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile menu -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden" onclick="toggleMobileMenu()"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto space-y-12">
+
+        <!-- Top Welcome Banner -->
+        <section class="relative overflow-hidden bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 md:p-10 text-white shadow-2xl">
+            <div class="relative z-10 max-w-3xl">
+                <span class="bg-blue-500/30 text-blue-300 border border-blue-400/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
+                    Modul Pembelajaran Interaktif
+                </span>
+                <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+                    INFORMATIKA KELAS X SEMESTER GANJIL
+                </h1>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    Tahun Pelajaran 2026/2027: <strong class="text-white">Data, Informasi, dan Validasinya</strong> serta <strong class="text-white">Berpikir Komputasional dan Algoritma & Struktur Data</strong>.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#bab1" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Mulai Belajar Bab 1
+                    </a>
+                    <a href="#lab-simulasi" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium px-5 py-2.5 rounded-xl transition text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-cubes"></i> Laboratorium Visual
+                    </a>
+                </div>
+            </div>
+            <!-- Decorative Background Elements -->
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute right-20 top-0 w-48 h-48 bg-purple-500/10 rounded-full blur-2xl"></div>
+        </section>
+
+        <!-- Section: Pendahuluan & Apersepsi -->
+        <section id="pendahuluan" class="scroll-mt-20">
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-blue-100 text-blue-600 rounded-xl">
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">Pendahuluan & Apersepsi</h2>
+                        <p class="text-xs md:text-sm text-slate-500">Memahami latar belakang pentingnya pengolahan data dan berpikir komputasional</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 leading-relaxed text-sm md:text-base text-slate-700">
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-blue-500"></i> Era Era Digital & Informasi
+                        </h3>
+                        <p>
+                            Di era digital saat ini, setiap detik miliaran data tercipta melalui transaksi online, media sosial, sensor IoT, dan pengisian formulir digital. Namun, data yang mentah belum tentu bermanfaat langsung dan tidak semuanya benar.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-500"></i> Pentingnya Validasi
+                        </h3>
+                        <p>
+                            Keputusan penting dalam bisnis, medis, pemerintahan, dan kehidupan sehari-hari sangat bergantung pada kebenaran informasi. Oleh karena itu, kemampuan memvalidasi data dan menyusun penyelesaian masalah secara komputasional menjadi keterampilan krusial bagi siswa Kelas X.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Pertanyaan Pemantik & Konsep Dasar -->
+        <section id="pertanyaan-pemantik" class="scroll-mt-20">
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-amber-500 text-white rounded-xl shadow-md">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">Pertanyaan Pemantik & Konsep Dasar</h2>
+                        <p class="text-xs md:text-sm text-amber-800">Bahan refleksi awal untuk membangun pemahaman krusial</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-100">
+                        <span class="text-amber-500 font-bold text-lg">01.</span>
+                        <p class="font-medium text-slate-800 mt-1">Apakah angka "38" yang tercatat tanpa keterangan sudah bisa disebut sebagai informasi?</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-100">
+                        <span class="text-amber-500 font-bold text-lg">02.</span>
+                        <p class="font-medium text-slate-800 mt-1">Bagaimana dampaknya jika sebuah rumah sakit mengolah data golongan darah pasien yang salah?</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-100">
+                        <span class="text-amber-500 font-bold text-lg">03.</span>
+                        <p class="font-medium text-slate-800 mt-1">Mengapa komputer membutuhkan aturan struktur data tertentu seperti antrean (Queue) atau tumpukan (Stack)?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: BAB 1 DATA, INFORMASI, DAN VALIDASINYA -->
+        <section id="bab1" class="scroll-mt-20 space-y-8">
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-emerald-100 text-emerald-600 rounded-xl">
+                            <i class="fa-solid fa-database text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">BAB 1: DATA, INFORMASI, DAN VALIDASINYA</h2>
+                            <p class="text-sm text-slate-500">Karakteristik, Validasi 4C, Dampak Hoaks, dan Verifikasi Sistem</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-bab: Data vs Informasi -->
+                <div class="space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-[#3b82f6] fa-table-cells text-blue-600"></i> Perbedaan Data dan Informasi
+                    </h3>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse border border-slate-200 rounded-xl overflow-hidden text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800">
+                                    <th class="p-3 border border-slate-200 font-semibold">Aspek</th>
+                                    <th class="p-3 border border-slate-200 font-semibold">Data</th>
+                                    <th class="p-3 border border-slate-200 font-semibold">Informasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold border border-slate-200">Definisi</td>
+                                    <td class="p-3 border border-slate-200">Fakta mentah, mentah/belum diolah, belum memiliki makna eksplisit secara langsung.</td>
+                                    <td class="p-3 border border-slate-200">Hasil dari pengolahan data yang sudah diberi konteks, makna, dan berguna bagi penerima.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold border border-slate-200">Bentuk</td>
+                                    <td class="p-3 border border-slate-200">Angka, simbol, teks acak, gambar mentah, suara.</td>
+                                    <td class="p-3 border border-slate-200">Laporan, grafik, kesimpulan, angka berlabel (cth: "Suhu tubuh 38°C (Demam)").</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold border border-slate-200">Karakteristik Utama</td>
+                                    <td class="p-3 border border-slate-200">Objektif, mentah, berdiri sendiri tanpa konteks.</td>
+                                    <td class="p-3 border border-slate-200">Berisi nilai guna (utility), bernilai tambah, mendukung pengambilan keputusan.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold border border-slate-200">Contoh</td>
+                                    <td class="p-3 border border-slate-200"><code class="bg-slate-100 px-2 py-1 rounded text-slate-800">38, 37, 39, "A"</code></td>
+                                    <td class="p-3 border border-slate-200">"Rata-rata suhu tubuh siswa kelas XA adalah 38°C, terindikasi demam."</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pilar Validasi 4C -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-indigo-600"></i> Pilar Teknik Validasi 4C
+                        </h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/50">
+                                <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold mb-2 text-sm">C1</span>
+                                <h4 class="font-bold text-slate-900">Completeness (Kelengkapan)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Data harus lengkap tanpa ada atribut krusial yang hilang (misal: NISN, Nama, Alamat lengkap).</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/50">
+                                <span class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold mb-2 text-sm">C2</span>
+                                <h4 class="font-bold text-slate-900">Correctness (Kebenaran)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Data sesuai dengan kondisi riil/faktual tanpa ada kesalahan ketik atau manipulasi.</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold mb-2 text-sm">C3</span>
+                                <h4 class="font-bold text-slate-900">Consistency (Konsistensi)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Data selaras antar-sumber dan tidak kontradiktif (misal: Tanggal Lahir vs Umur).</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
+                                <span class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-bold mb-2 text-sm">C4</span>
+                                <h4 class="font-bold text-slate-900">Currency (Keterkinian)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Data harus mutakhir/up-to-date dan relevan dengan kurun waktu saat ini.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dampak Hoaks & Data Palsu -->
+                    <div class="mt-8 bg-red-50 border border-red-200 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-red-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Dampak Hoaks & Manipulasi Data
+                        </h3>
+                        <p class="text-sm text-red-800 leading-relaxed mb-3">
+                            Informasi yang tidak tervalidasi dengan benar dapat menimbulkan disinformasi, kerugian finansial, kegagalan sistem pendukung keputusan, hingga kepanikan publik. Oleh karena itu, verifikasi sistem data sangat penting.
+                        </p>
+                    </div>
+
+                    <!-- Teknik Validasi & Verifikasi Sistem -->
+                    <div class="mt-8 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i> Teknik Validasi Input Formulir & Verifikasi Sistem
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                                <h4 class="font-bold text-blue-700">1. Aturan Validasi Input Formulir</h4>
+                                <ul class="list-disc list-inside space-y-1 text-slate-700">
+                                    <li><strong>Range Check:</strong> Menguji nilai berada di batas wajar (contoh: Nilai Ujian 0 - 100).</li>
+                                    <li><strong>Type Check:</strong> Memastikan tipe data benar (contoh: Umur hanya menerima Angka/Integer).</li>
+                                    <li><strong>Format Check:</strong> Memastikan pola sesuai aturan (contoh: Email mengandung <code>@</code> dan domain, Tanggal: <code>YYYY-MM-DD</code>).</li>
+                                    <li><strong>Presence Check:</strong> Memastikan field wajib diisi (Required field tidak boleh kosong).</li>
+                                    <li><strong>Consistency Check:</strong> Memastikan perbandingan logika antar-field valid.</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                                <h4 class="font-bold text-indigo-700">2. Teknik Verifikasi Sistem Data</h4>
+                                <ul class="list-disc list-inside space-y-1 text-slate-700">
+                                    <li><strong>Double-entry Verification:</strong> Meminta pengguna memasukkan data 2x untuk memastikan kecocokan (contoh: Konfirmasi Password/Email).</li>
+                                    <li><strong>Proofreading:</strong> Memeriksa manual seluruh naskah/tabel data sebelum dipublikasikan.</li>
+                                    <li><strong>Cross-checking:</strong> Menguji data dari dua sumber independen berbeda untuk melihat keselarasan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LKPD Detektif Data -->
+                    <div class="mt-8 bg-slate-900 text-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-user-secret text-2xl text-emerald-400"></i>
+                            <h3 class="text-lg font-bold">LKPD: Detektif Data & Validasi Informasi</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-4">
+                            Studi Kasus Validasi Form Pendaftaran Siswa Baru:
+                        </p>
+                        <div class="bg-slate-800 p-4 rounded-xl text-xs md:text-sm font-mono space-y-2 border border-slate-700 text-slate-200">
+                            <div>Nama: "Budi123" &nbsp;&nbsp;----&gt; <span class="text-red-400 font-bold">[GAGAL Type Check: Nama mengandung angka]</span></div>
+                            <div>Umur: "-5" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;----&gt; <span class="text-red-400 font-bold">[GAGAL Range Check: Umur harus > 0]</span></div>
+                            <div>Email: "budi.com" &nbsp;----&gt; <span class="text-red-400 font-bold">[GAGAL Format Check: Kurang karakter '@']</span></div>
+                            <div>Status: "Lulus SMA" &--gt; <span class="text-red-400 font-bold">[GAGAL Consistency Check: Mendaftar SMA tetapi status sudah Lulus SMA]</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: BERPIKIR KOMPUTASIONAL -->
+        <section id="berpikir-komputasional" class="scroll-mt-20">
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex items-center gap-3 border-b pb-4 mb-4">
+                    <div class="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">BERPIKIR KOMPUTASIONAL (COMPUTATIONAL THINKING)</h2>
+                        <p class="text-sm text-slate-500">4 Pilar Berpikir Komputasional dan Penerapannya</p>
+                    </div>
+                </div>
+
+                <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                    Berpikir Komputasional adalah metode pemecahan masalah (problem solving) dengan menerapkan teknik yang digunakan oleh ilmuwan komputer.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-5 border border-purple-100 bg-purple-50/40 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2 text-purple-700 font-bold text-base">
+                            <i class="fa-solid fa-scissors"></i> 1. Dekomposisi (Decomposition)
+                        </div>
+                        <p class="text-sm text-slate-600">Memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang lebih sederhana dan mudah dikelola.</p>
+                    </div>
+
+                    <div class="p-5 border border-blue-100 bg-blue-50/40 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2 text-blue-700 font-bold text-base">
+                            <i class="fa-solid fa-shapes"></i> 2. Pengenalan Pola (Pattern Recognition)
+                        </div>
+                        <p class="text-sm text-slate-600">Mencari kesamaan, tren, atau pola dari masalah-masalah yang pernah diselesaikan sebelumnya.</p>
+                    </div>
+
+                    <div class="p-5 border border-emerald-100 bg-emerald-50/40 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-700 font-bold text-base">
+                            <i class="fa-solid fa-[#3b82f6] fa-filter text-emerald-600"></i> 3. Abstraksi (Abstraction)
+                        </div>
+                        <p class="text-sm text-slate-600">Fokus hanya pada informasi penting/relevan dan mengabaikan detail yang tidak diperlukan.</p>
+                    </div>
+
+                    <div class="p-5 border border-amber-100 bg-amber-50/40 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2 text-amber-700 font-bold text-base">
+                            <i class="fa-solid fa-route"></i> 4. Perancangan Algoritma (Algorithm Design)
+                        </div>
+                        <p class="text-sm text-slate-600">Menyusun langkah-langkah terurut secara sistematis dan logis untuk menyelesaikan masalah.</p>
+                    </div>
+                </div>
+
+                <!-- LKPD Class Meeting -->
+                <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-list text-purple-600"></i> LKPD Studi Kasus: Panitia Class Meeting Sekolah
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-600 mb-3">
+                        Penerapan 4 Pilar Berpikir Komputasional saat mengatur kompetisi futsal sekolah:
+                    </p>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-2">
+                        <li><strong>Dekomposisi:</strong> Membagi panitia menjadi seksi pendaftaran, seksi wasit, seksi tempat, dan seksi konsumsi.</li>
+                        <li><strong>Pengenalan Pola:</strong> Menggunakan format babak gugur yang sama seperti turnamen tahun lalu.</li>
+                        <li><strong>Abstraksi:</strong> Fokus pada daftar skor dan jadwal penalti, mengabaikan merk sepatu pemain.</li>
+                        <li><strong>Algoritma:</strong> Menyusun bagan alur pertandingan dari babak penyisihan hingga final.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: BAB 2 ALGORITMA DAN STRUKTUR DATA -->
+        <section id="bab2" class="scroll-mt-20 space-y-8">
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 border-b pb-4 mb-6">
+                    <div class="p-3 bg-pink-100 text-pink-600 rounded-xl">
+                        <i class="fa-solid fa-code-branch text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">BAB 2: ALGORITMA DAN STRUKTUR DATA</h2>
+                        <p class="text-sm text-slate-500">Stack, Queue, Searching, dan Sorting</p>
+                    </div>
+                </div>
+
+                <!-- Sub 1: Stack vs Queue -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Stack -->
+                    <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-blue-600"></i> Stack (Tumpukan)
+                            </h3>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded">LIFO</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-600">
+                            <strong>LIFO (Last In, First Out)</strong>: Elemen yang <em>terakhir masuk</em> akan <em>pertama kali keluar</em>.
+                        </p>
+                        <div class="text-xs space-y-1 bg-white p-3 rounded-lg border border-slate-200">
+                            <div><strong>Operasi Utama:</strong></div>
+                            <ul class="list-disc list-inside text-slate-600">
+                                <li><code>Push()</code>: Menambahkan elemen ke tumpukan paling atas.</li>
+                                <li><code>Pop()</code>: Menghapus/mengambil elemen paling atas.</li>
+                                <li><code>Peek()</code>: Melihat elemen teratas tanpa menghapusnya.</li>
+                            </ul>
+                            <div class="pt-2"><strong>Contoh Nyata:</strong> Tumpukan piring, fitur Undo/Redo di MS Word, Tombol Back pada Browser.</div>
+                        </div>
+                    </div>
+
+                    <!-- Queue -->
+                    <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-people-line text-emerald-600"></i> Queue (Antrean)
+                            </h3>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">FIFO</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-600">
+                            <strong>FIFO (First In, First Out)</strong>: Elemen yang <em>pertama masuk</em> akan <em>pertama kali keluar</em>.
+                        </p>
+                        <div class="text-xs space-y-1 bg-white p-3 rounded-lg border border-slate-200">
+                            <div><strong>Operasi Utama:</strong></div>
+                            <ul class="list-disc list-inside text-slate-600">
+                                <li><code>Enqueue()</code>: Menambahkan elemen ke belakang antrean (Rear).</li>
+                                <li><code>Dequeue()</code>: Mengeluarkan elemen dari depan antrean (Front).</li>
+                            </ul>
+                            <div class="pt-2"><strong>Contoh Nyata:</strong> Antrean kasir supermarket, Antrean cetak printer, Antrean tiket bioskop.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub 2: Searching -->
+                <div class="space-y-4 mb-8">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-indigo-600"></i> Algoritma Pencarian (Searching)
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-indigo-600 mb-1">1. Linear Search (Pencarian Sekuensial)</h4>
+                            <p class="text-xs text-slate-600 mb-2">Memeriksa elemen satu per satu dari paling awal hingga akhir.</p>
+                            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                                <li><strong>Syarat Data:</strong> Tidak perlu terurut.</li>
+                                <li><strong>Kelebihan:</strong> Sederhana & mudah diimplementasikan.</li>
+                                <li><strong>Kekurangan:</strong> Lambat untuk data berukuran sangat besar.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-indigo-600 mb-1">2. Binary Search (Pencarian Biner)</h4>
+                            <p class="text-xs text-slate-600 mb-2">Membagi data menjadi 2 bagian secara berulang (Divide & Conquer).</p>
+                            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                                <li><strong>Syarat Data:</strong> <span class="text-red-600 font-bold">WAJIB TERURUT</span> terlebih dahulu.</li>
+                                <li><strong>Kelebihan:</strong> Sangat cepat untuk data berukuran besar.</li>
+                                <li><strong>Cara Kerja:</strong> Bandingkan nilai tengah (Mid), lalu eliminasi setengah data yang tidak cocok.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub 3: Sorting -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-down-short-wide text-pink-600"></i> Algoritma Pengurutan (Sorting)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-pink-600 mb-1">1. Bubble Sort</h4>
+                            <p class="text-xs text-slate-600">
+                                Membandingkan pasangan elemen yang berdekatan dan menukarnya jika urutannya salah. Elemen terbesar akan "mengapung" ke posisi akhir seperti gelembung.
+                            </p>
+                        </div>
+                        <div class="border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-pink-600 mb-1">2. Insertion Sort</h4>
+                            <p class="text-xs text-slate-600">
+                                Membangun larik terurut satu per satu dengan cara menyisipkan elemen ke posisi yang tepat pada bagian yang sudah terurut (seperti mengurutkan kartu di tangan).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: SIMULASI INTERAKTIF STUDIO -->
+        <section id="lab-simulasi" class="scroll-mt-20">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-2xl space-y-8">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-cyan-500/20 text-cyan-400 rounded-xl border border-cyan-500/30">
+                        <i class="fa-solid fa-flask text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold">Laboratorium Simulasi Interaktif</h2>
+                        <p class="text-xs md:text-sm text-slate-400">Visualisasi Eksekusi Algoritma & Struktur Data secara Real-time</p>
+                    </div>
+                </div>
+
+                <!-- Visualizer Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+                    <button onclick="switchSimTab('sim-stack')" id="tab-sim-stack" class="sim-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white transition">Simulasi Stack</button>
+                    <button onclick="switchSimTab('sim-queue')" id="tab-sim-queue" class="sim-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Simulasi Queue</button>
+                    <button onclick="switchSimTab('sim-search')" id="tab-sim-search" class="sim-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Visualisasi Search</button>
+                    <button onclick="switchSimTab('sim-sort')" id="tab-sim-sort" class="sim-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Visualisasi Sort</button>
+                </div>
+
+                <!-- SIMULASI 1: STACK -->
+                <div id="sim-stack" class="sim-content space-y-4">
+                    <div class="flex flex-wrap gap-3 items-center">
+                        <input type="text" id="stackInput" placeholder="Masukkan angka/teks" class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-blue-500">
+                        <button onclick="pushStack()" class="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> Push (Tambah)
+                        </button>
+                        <button onclick="popStack()" class="bg-red-600 hover:bg-red-500 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-minus"></i> Pop (Ambil)
+                        </button>
+                        <button onclick="peekStack()" class="bg-amber-600 hover:bg-amber-500 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Peek (Lihat)
+                        </button>
+                    </div>
+
+                    <div class="text-xs text-slate-400" id="stackMessage">Status: Ready. (Maksimal 6 elemen)</div>
+
+                    <!-- Visual Container Stack -->
+                    <div class="w-full max-w-md h-64 bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 flex flex-col-reverse justify-start items-center gap-2 overflow-y-auto">
+                        <div id="stackVisual" class="w-full flex flex-col-reverse gap-2 items-center">
+                            <!-- Items inserted dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULASI 2: QUEUE -->
+                <div id="sim-queue" class="sim-content hidden space-y-4">
+                    <div class="flex flex-wrap gap-3 items-center">
+                        <input type="text" id="queueInput" placeholder="Masukkan nama/angka" class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                        <button onclick="enqueueQueue()" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-user-plus"></i> Enqueue (Masuk)
+                        </button>
+                        <button onclick="dequeueQueue()" class="bg-rose-600 hover:bg-rose-500 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-user-minus"></i> Dequeue (Keluar)
+                        </button>
+                    </div>
+
+                    <div class="text-xs text-slate-400" id="queueMessage">Status: Ready. (Maksimal 6 antrean)</div>
+
+                    <!-- Visual Container Queue -->
+                    <div class="w-full h-32 bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 flex items-center gap-3 overflow-x-auto">
+                        <div id="queueVisual" class="flex gap-3 items-center w-full">
+                            <!-- Queue Items -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULASI 3: SEARCHING -->
+                <div id="sim-search" class="sim-content hidden space-y-4">
+                    <p class="text-xs text-slate-300">Array Terurut: <code>[12, 25, 34, 48, 57, 63, 79, 81, 95]</code></p>
+                    <div class="flex flex-wrap gap-3 items-center">
+                        <input type="number" id="searchInput" placeholder="Cari angka misal: 48" class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-indigo-500">
+                        <button onclick="runSearch('linear')" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-xl text-sm font-bold transition">Linear Search</button>
+                        <button onclick="runSearch('binary')" class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-xl text-sm font-bold transition">Binary Search</button>
+                    </div>
+
+                    <div class="text-xs text-slate-400" id="searchLog">Status: Masukkan target angka dan pilih metode pencarian.</div>
+
+                    <!-- Visual Grid Search -->
+                    <div id="searchGrid" class="flex flex-wrap gap-2 pt-2">
+                        <!-- Items rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- SIMULASI 4: SORTING -->
+                <div id="sim-sort" class="sim-content hidden space-y-4">
+                    <div class="flex flex-wrap gap-3 items-center">
+                        <button onclick="generateRandomArray()" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-sm font-bold border border-slate-700">Acak Array</button>
+                        <button onclick="runBubbleSort()" class="bg-pink-600 hover:bg-pink-500 px-4 py-2 rounded-xl text-sm font-bold">Jalankan Bubble Sort</button>
+                    </div>
+                    <div class="text-xs text-slate-400" id="sortLog">Status: Klik "Jalankan Bubble Sort" untuk melihat animasi pertukaran nilai.</div>
+
+                    <!-- Visual Bar Graph Sort -->
+                    <div id="sortBars" class="h-48 bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 flex items-end justify-center gap-3">
+                        <!-- Bars dynamically created -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: KUIS & EVALUASI MANDIRI -->
+        <section id="kuis-interaktif" class="scroll-mt-20">
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex items-center gap-3 border-b pb-4">
+                    <div class="p-3 bg-emerald-100 text-emerald-600 rounded-xl">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Kuis & Evaluasi Pemahaman</h2>
+                        <p class="text-sm text-slate-500">Uji pengetahuan Anda mengenai seluruh materi yang telah dipelajari</p>
+                    </div>
+                </div>
+
+                <div id="quizContainer" class="space-y-6">
+                    <!-- Dynamic Quiz Card -->
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t">
+                    <span id="quizScore" class="font-bold text-sm text-slate-700">Skor: 0 / 0</span>
+                    <button onclick="resetQuiz()" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">
+                        Reset Kuis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Toggle Mobile Navigation Sidebar
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+        function toggleMobileMenu() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function setActiveNav(element) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('bg-slate-800', 'text-white');
+            });
+            element.classList.add('bg-slate-800', 'text-white');
+            if (window.innerWidth < 768) {
+                toggleMobileMenu();
+            }
+        }
+
+        // Switch Simulation Tabs
+        function switchSimTab(tabId) {
+            document.querySelectorAll('.sim-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.sim-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            activeBtn.classList.add('bg-blue-600', 'text-white');
+        }
+
+        /* -------------------------------------------------------------
+           1. STACK SIMULATION
+        ------------------------------------------------------------- */
+        let stackArr = ["Elemen 1", "Elemen 2"];
+
+        function renderStack() {
+            const container = document.getElementById('stackVisual');
+            container.innerHTML = '';
+            stackArr.forEach((item, idx) => {
+                const el = document.createElement('div');
+                const isTop = idx === stackArr.length - 1;
+                el.className = `w-full p-3 text-center text-sm font-bold rounded-xl border transition-all duration-300 flex justify-between items-center ${
+                    isTop ? 'bg-blue-600 border-blue-400 text-white shadow-lg' : 'bg-slate-800 border-slate-700 text-slate-300'
+                }`;
+                el.innerHTML = `<span>${item}</span> ${isTop ? '<span class="text-xs bg-blue-800 px-2 py-0.5 rounded text-blue-200">TOP (LIFO)</span>' : ''}`;
+                container.appendChild(el);
+            });
+        }
+
+        function pushStack() {
+            const input = document.getElementById('stackInput');
+            const msg = document.getElementById('stackMessage');
+            if (!input.value.trim()) {
+                msg.textContent = 'Status: Harap isi nilai yang ingin dimasukkan!';
+                return;
+            }
+            if (stackArr.length >= 6) {
+                msg.textContent = 'Status: Stack Penuh! (Stack Overflow)';
+                return;
+            }
+            stackArr.push(input.value.trim());
+            input.value = '';
+            msg.textContent = 'Status: Berhasil ditambahkan ke tumpukan paling atas (Push).';
+            renderStack();
+        }
+
+        function popStack() {
+            const msg = document.getElementById('stackMessage');
+            if (stackArr.length === 0) {
+                msg.textContent = 'Status: Stack Kosong! (Stack Underflow)';
+                return;
+            }
+            const popped = stackArr.pop();
+            msg.textContent = `Status: Membuang elemen teratas "${popped}" (Pop).`;
+            renderStack();
+        }
+
+        function peekStack() {
+            const msg = document.getElementById('stackMessage');
+            if (stackArr.length === 0) {
+                msg.textContent = 'Status: Stack Kosong!';
+                return;
+            }
+            msg.textContent = `Status: Elemen paling atas (Peek) adalah "${stackArr[stackArr.length - 1]}".`;
+        }
+
+        /* -------------------------------------------------------------
+           2. QUEUE SIMULATION
+        ------------------------------------------------------------- */
+        let queueArr = ["Siswa A", "Siswa B"];
+
+        function renderQueue() {
+            const container = document.getElementById('queueVisual');
+            container.innerHTML = '';
+            queueArr.forEach((item, idx) => {
+                const el = document.createElement('div');
+                const isFront = idx === 0;
+                const isRear = idx === queueArr.length - 1;
+                el.className = `min-w-[110px] p-3 text-center text-xs font-bold rounded-xl border flex flex-col items-center justify-center gap-1 transition-all ${
+                    isFront ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'
+                }`;
+                el.innerHTML = `
+                    <span>${item}</span>
+                    <span class="text-[10px] opacity-80">${isFront ? '[FRONT]' : isRear ? '[REAR]' : ''}</span>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function enqueueQueue() {
+            const input = document.getElementById('queueInput');
+            const msg = document.getElementById('queueMessage');
+            if (!input.value.trim()) {
+                msg.textContent = 'Status: Harap masukkan nama/data antrean!';
+                return;
+            }
+            if (queueArr.length >= 6) {
+                msg.textContent = 'Status: Antrean Penuh!';
+                return;
+            }
+            queueArr.push(input.value.trim());
+            input.value = '';
+            msg.textContent = 'Status: Berhasil masuk antrean di belakang (Enqueue).';
+            renderQueue();
+        }
+
+        function dequeueQueue() {
+            const msg = document.getElementById('queueMessage');
+            if (queueArr.length === 0) {
+                msg.textContent = 'Status: Antrean Kosong!';
+                return;
+            }
+            const dequeued = queueArr.shift();
+            msg.textContent = `Status: "${dequeued}" melayani dan keluar dari antrean depan (Dequeue).`;
+            renderQueue();
+        }
+
+        /* -------------------------------------------------------------
+           3. SEARCH SIMULATION
+        ------------------------------------------------------------- */
+        const searchArray = [12, 25, 34, 48, 57, 63, 79, 81, 95];
+
+        function renderSearchGrid(highlightIdx = -1, foundIdx = -1) {
+            const grid = document.getElementById('searchGrid');
+            grid.innerHTML = '';
+            searchArray.forEach((val, idx) => {
+                const box = document.createElement('div');
+                let colorClass = 'bg-slate-800 text-slate-300 border-slate-700';
+                if (idx === foundIdx) colorClass = 'bg-emerald-600 text-white font-bold border-emerald-400 scale-110';
+                else if (idx === highlightIdx) colorClass = 'bg-amber-500 text-white font-bold border-amber-300 animate-pulse';
+
+                box.className = `w-12 h-12 rounded-xl border flex items-center justify-center text-sm font-semibold transition-all ${colorClass}`;
+                box.textContent = val;
+                grid.appendChild(box);
+            });
+        }
+
+        async function runSearch(type) {
+            const target = parseInt(document.getElementById('searchInput').value);
+            const log = document.getElementById('searchLog');
+
+            if (isNaN(target)) {
+                log.textContent = 'Status: Silakan masukkan angka target!';
+                return;
+            }
+
+            if (type === 'linear') {
+                log.textContent = `Status: Memulai Linear Search target ${target}...`;
+                for (let i = 0; i < searchArray.length; i++) {
+                    renderSearchGrid(i);
+                    log.textContent = `Memeriksa indeks [${i}] = ${searchArray[i]}...`;
+                    await new Promise(r => setTimeout(r, 600));
+                    if (searchArray[i] === target) {
+                        renderSearchGrid(-1, i);
+                        log.textContent = `BERHASIL! Angka ${target} ditemukan di indeks ke-[${i}] pada langkah ke-${i+1}.`;
+                        return;
+                    }
+                }
+                renderSearchGrid();
+                log.textContent = `Ditelusuri sampai akhir: Angka ${target} TIDAK ditemukan!`;
+            } else {
+                // Binary Search
+                log.textContent = `Status: Memulai Binary Search target ${target}...`;
+                let low = 0;
+                let high = searchArray.length - 1;
+                let steps = 0;
+
+                while (low <= high) {
+                    steps++;
+                    let mid = Math.floor((low + high) / 2);
+                    renderSearchGrid(mid);
+                    log.textContent = `Langkah ${steps}: Nilai tengah (mid) di indeks [${mid}] = ${searchArray[mid]}`;
+                    await new Promise(r => setTimeout(r, 1000));
+
+                    if (searchArray[mid] === target) {
+                        renderSearchGrid(-1, mid);
+                        log.textContent = `BERHASIL! Angka ${target} ditemukan pada indeks ke-[${mid}] dalam ${steps} langkah!`;
+                        return;
+                    }
+
+                    if (searchArray[mid] < target) {
+                        low = mid + 1;
+                    } else {
+                        high = mid - 1;
+                    }
+                }
+                renderSearchGrid();
+                log.textContent = `Angka ${target} TIDAK ditemukan dalam larik!`;
+            }
+        }
+
+        /* -------------------------------------------------------------
+           4. SORT SIMULATION (Bubble Sort)
+        ------------------------------------------------------------- */
+        let sortArray = [45, 20, 80, 15, 60, 30, 90, 10];
+
+        function renderSortBars(highlightIndices = [], sortedIndices = []) {
+            const container = document.getElementById('sortBars');
+            container.innerHTML = '';
+            sortArray.forEach((val, idx) => {
+                const bar = document.createElement('div');
+                let color = 'bg-slate-700';
+                if (sortedIndices.includes(idx)) color = 'bg-emerald-500';
+                else if (highlightIndices.includes(idx)) color = 'bg-pink-500';
+
+                bar.className = `w-8 rounded-t-lg transition-all duration-300 flex flex-col justify-end items-center pb-2 text-[10px] font-bold text-white ${color}`;
+                bar.style.height = `${val * 1.8}%`;
+                bar.textContent = val;
+                container.appendChild(bar);
+            });
+        }
+
+        function generateRandomArray() {
+            sortArray = Array.from({length: 8}, () => Math.floor(Math.random() * 85) + 15);
+            renderSortBars();
+            document.getElementById('sortLog').textContent = 'Status: Array acak baru dibuat.';
+        }
+
+        async function runBubbleSort() {
+            const log = document.getElementById('sortLog');
+            let n = sortArray.length;
+            let sorted = [];
+
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    renderSortBars([j, j + 1], sorted);
+                    log.textContent = `Membandingkan ${sortArray[j]} dan ${sortArray[j+1]}...`;
+                    await new Promise(r => setTimeout(r, 400));
+
+                    if (sortArray[j] > sortArray[j + 1]) {
+                        // Swap
+                        let temp = sortArray[j];
+                        sortArray[j] = sortArray[j + 1];
+                        sortArray[j + 1] = temp;
+                        renderSortBars([j, j + 1], sorted);
+                        log.textContent = `Menukar ${sortArray[j+1]} <-> ${sortArray[j]}`;
+                        await new Promise(r => setTimeout(r, 400));
+                    }
+                }
+                sorted.push(n - i - 1);
+            }
+            sorted.push(0);
+            renderSortBars([], sorted);
+            log.textContent = 'Pengurutan selesai! Semua elemen terurut naik (Ascending).';
+        }
+
+        /* -------------------------------------------------------------
+           5. KUIS & EVALUASI INTERAKTIF
+        ------------------------------------------------------------- */
+        const quizData = [
+            {
+                q: "Angka '38' yang belum diketahui maknanya dikategorikan sebagai...",
+                options: ["Informasi", "Data mentah", "Sistem", "Validasi"],
+                answer: 1,
+                desc: "Data adalah fakta mentah yang belum diolah dan belum memiliki arti eksplisit."
+            },
+            {
+                q: "Pilar 4C yang menuntut data tidak kontradiktif antara satu field dengan field lainnya adalah...",
+                options: ["Completeness", "Correctness", "Consistency", "Currency"],
+                answer: 2,
+                desc: "Consistency (Konsistensi) memastikan data tidak kontradiktif antar-sumber."
+            },
+            {
+                q: "Memastikan bahwa nilai umur diisi dengan angka bulat positif merupakan contoh validasi formulir jenis...",
+                options: ["Range Check & Type Check", "Double-entry", "Proofreading", "Currency Check"],
+                answer: 0,
+                desc: "Tipe data (Type check) memastikan hanya angka, sedangkan batas angka positif (Range check) menguji jangkauan batas."
+            },
+            {
+                q: "Struktur data yang menerapkan prinsip LIFO (Last In, First Out) adalah...",
+                options: ["Queue", "Binary Search", "Stack", "Linear Search"],
+                answer: 2,
+                desc: "Stack (Tumpukan) bekerja dengan prinsip Last In First Out (LIFO)."
+            },
+            {
+                q: "Syarat mutlak agar algoritma Binary Search dapat dijalankan adalah...",
+                options: ["Jumlah data genap", "Data harus terurut terlebih dahulu", "Data harus berupa teks", "Menggunakan Stack"],
+                answer: 1,
+                desc: "Binary Search memerlukan data yang sudah terurut (Sorted) agar dapat membagi dua pencarian."
+            }
+        ];
+
+        let currentScore = 0;
+        let answeredCount = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'border border-slate-200 rounded-xl p-5 bg-slate-50 space-y-3';
+                card.innerHTML = `
+                    <p class="font-bold text-slate-900 text-sm md:text-base">${index + 1}. ${item.q}</p>
+                    <div class="grid md:grid-cols-2 gap-2 text-sm" id="opt-container-${index}">
+                        ${item.options.map((opt, optIdx) => `
+                            <button onclick="checkAnswer(${index}, ${optIdx})" class="quiz-opt-btn text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${index}" class="text-xs p-3 rounded-lg hidden font-medium"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(qIdx, optIdx) {
+            const item = quizData[qIdx];
+            const optContainer = document.getElementById(`opt-container-${qIdx}`);
+            const feedback = document.getElementById(`feedback-${qIdx}`);
+
+            // Disable all buttons in this question
+            const buttons = optContainer.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (optIdx === item.answer) {
+                buttons[optIdx].classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                feedback.className = "text-xs p-3 rounded-lg bg-emerald-100 text-emerald-800 block";
+                feedback.textContent = ` Benar! ${item.desc}`;
+                currentScore++;
+            } else {
+                buttons[optIdx].classList.add('bg-red-600', 'text-white', 'border-red-600');
+                buttons[item.answer].classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-400');
+                feedback.className = "text-xs p-3 rounded-lg bg-red-100 text-red-800 block";
+                feedback.textContent = ` Salah. Jawaban benar: ${item.options[item.answer]}. ${item.desc}`;
+            }
+
+            answeredCount++;
+            document.getElementById('quizScore').textContent = `Skor: ${currentScore} / ${quizData.length}`;
+        }
+
+        function resetQuiz() {
+            currentScore = 0;
+            answeredCount = 0;
+            document.getElementById('quizScore').textContent = `Skor: 0 / ${quizData.length}`;
+            renderQuiz();
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            renderStack();
+            renderQueue();
+            renderSearchGrid();
+            renderSortBars();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
