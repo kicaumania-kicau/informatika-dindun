@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informatika Kelas X (Semester Ganjil) — Belajar Interaktif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Transisi halus dan scrollbar rapi untuk pengalaman belajar modern */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Header / Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka Menu Bab"
+          class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 active:scale-95 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            IX
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+              Informatika Kelas X — Semester Ganjil
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block truncate">
+              Modul Interaktif, Studi Kasus &amp; Latihan Soal SMA
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time Progress Indicator in Header -->
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <div class="hidden md:flex flex-col items-end">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <span>Progress Belajar</span>
+            <span id="headerProgressPct" class="text-indigo-600 font-bold">0%</span>
+          </div>
+          <div class="w-36 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+            <div id="headerProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl text-right">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-indigo-600">Total Skor Kuis</div>
+          <div id="headerScoreSummary" class="text-xs sm:text-sm font-bold text-indigo-900">0 / 0</div>
+        </div>
+
+        <button
+          id="resetProgressBtn"
+          type="button"
+          title="Reset semua progress &amp; skor"
+          class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition text-xs font-medium flex items-center gap-1"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Quick Chapter Tabs (Visible on Tablet & Desktop for instant switching) -->
+    <div class="border-t border-slate-100 bg-slate-50/90 overflow-x-auto custom-scroll">
+      <div id="topChapterTabs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 py-2">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Message Box Notification (Non-blocking alternative to alert) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm flex items-center gap-3 animate-fade-in">
+    <span id="toastIcon" class="text-emerald-400 font-bold">✓</span>
+    <span id="toastMessage" class="flex-1"></span>
+  </div>
+
+  <!-- Main Layout: Sidebar + Content Area -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation (Chapters & Sub-topics) -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] lg:w-80 shrink-0 bg-white lg:bg-transparent border-r lg:border-0 border-slate-200 p-4 lg:p-0 overflow-y-auto custom-scroll transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+    >
+      <div class="lg:sticky lg:top-28 space-y-4">
+        <!-- Mobile Close Button -->
+        <div class="flex items-center justify-between lg:hidden pb-2 border-b border-slate-100">
+          <span class="font-bold text-slate-900 text-sm">Navigasi Materi Bab</span>
+          <button id="closeSidebarBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Indikator Kemajuan</span>
+            <span id="sidebarProgressPct" class="text-sm font-extrabold text-indigo-600">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+            <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="sidebarStatsText" class="text-xs text-slate-600 flex justify-between">
+            <span>Sub-materi selesai: <strong id="completedSubCount">0/0</strong></span>
+            <span>Kuis bab: <strong id="completedChapterQuizCount">0/4</strong></span>
+          </div>
+        </div>
+
+        <!-- Chapter & Sub-topic Tree -->
+        <nav id="sidebarNav" aria-label="Daftar Bab dan Sub-materi" class="space-y-2.5">
+          <!-- Rendered dynamically by JS -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main id="mainContent" class="flex-1 min-w-0 w-full space-y-6">
+      <!-- Rendered dynamically by JS -->
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">Informatika SMA Kelas X (Semester Ganjil)</strong> • Media Pembelajaran Interaktif
+      </div>
+      <div>
+        Mencakup Data &amp; Validasi, Berpikir Komputasional, Stack &amp; Queue, serta Searching &amp; Sorting
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATA MATERI, STUDI KASUS, DAN BANK SOAL KUIS (BAB 1 - BAB 4)
+     * Berbasis Kurikulum Informatika Kelas X Semester Ganjil
+     * =========================================================================
+     */
+    const COURSE_DATA = [
+      {
+        id: 'bab-1',
+        code: 'Bab 1',
+        title: 'Data, Informasi, dan Validasinya',
+        shortTitle: 'Bab 1: Data & Validasi',
+        description:
+          'Memahami perbedaan mendasar antara data mentah dan informasi bermakna, 3 pilar data berkualitas, teknik detektif 4C untuk menangkal hoaks, validasi & verifikasi data, serta investigasi studi kasus.',
+        subtopics: [
+          {
+            id: 'b1-s1',
+            title: 'Perbedaan Data & Informasi',
+            badge: 'Sub-materi 1.1',
+            summary: [
+              '<strong>Data</strong> adalah fakta mentah, angka, teks, simbol, gambar, atau rekaman kejadian yang belum diolah dan belum memiliki konteks makna langsung bagi pengambil keputusan.',
+              '<strong>Informasi</strong> adalah hasil pengolahan, pengorganisasian, pengelompokan, atau analisis terhadap data sehingga memiliki arti, konteks, dan kegunaan tertentu.',
+              'Hubungannya bersifat bertahap: <em>Data → Diolah (disaring, dihitung, dirangkum) → Informasi → Pengetahuan/Keputusan</em>.'
+            ],
+            analogy: {
+              title: 'Analogi Nilai Ulangan & Daftar Hadir Kelas X',
+              text: 'Angka-angka terpisah seperti "78, 85, 92, 64, 88" adalah <strong>data</strong>. Ketika diolah menjadi "Rata-rata nilai Informatika kelas X-A adalah 81,4 dengan 4 dari 5 siswa mencapai KKM", hasil tersebut menjadi <strong>informasi</strong> yang membantu guru merancang remedial atau pengayaan.'
+            },
+            quiz: [
+              {
+                q: 'Manakah pernyataan yang paling tepat menggambarkan perbedaan antara data dan informasi?',
+                options: [
+                  'Data selalu berupa angka, sedangkan informasi selalu berupa grafik.',
+                  'Data adalah fakta mentah yang belum diolah, sedangkan informasi adalah data yang telah diolah sehingga bermakna.',
+                  'Informasi tidak membutuhkan data sebagai bahan bakunya.',
+                  'Data hanya ada di komputer, sedangkan informasi hanya ada di buku cetak.'
+                ],
+                answer: 1,
+                explanation: 'Data adalah bahan mentah/fakta yang belum diproses, sementara informasi adalah hasil pengolahan data yang memiliki makna dan konteks.'
+              },
+              {
+                q: 'Kumpulan catatan suhu harian pukul 07.00 WIB selama sepekan di suatu kota tergolong sebagai...',
+                options: [
+                  'Informasi akhir musim',
+                  'Keputusan kebijakan',
+                  'Data mentah',
+                  'Algoritma cuaca'
+                ],
+                answer: 2,
+                explanation: 'Catatan angka suhu per jam/hari tersebut merupakan data mentah sebelum diolah menjadi tren atau prakiraan cuaca.'
+              },
+              {
+                q: 'Proses apa yang mengubah sekumpulan data transaksi penjualan harian menjadi laporan "Produk Terlaris Bulan Ini"?',
+                options: [
+                  'Pengolahan dan agregasi data',
+                  'Penghapusan seluruh arsip',
+                  'Penyebaran pesan berantai',
+                  'Enkripsi acak tanpa kunci'
+                ],
+                answer: 0,
+                explanation: 'Mengelompokkan dan menghitung total penjualan tiap produk merupakan proses pengolahan data menjadi informasi yang berguna.'
+              }
+            ]
+          },
+          {
+            id: 'b1-s2',
+            title: '3 Pilar Data Berkualitas, Teknik Detektif 4C & Dampak Hoaks',
+            badge: 'Sub-materi 1.2',
+            summary: [
+              '<strong>3 Pilar Data Berkualitas</strong>: (1) <strong>Akurat</strong> (tepat, bebas kesalahan/kekeliruan), (2) <strong>Valid</strong> (sesuai aturan, format, rentang nilai, dan sumber sah), dan (3) <strong>Terkini / Up-to-date</strong> (masih relevan dan sesuai waktu kejadian).',
+              '<strong>Teknik Detektif 4C</strong> saat menghadapi informasi/pesan berantai: <strong>Cek Sumber</strong> (siapa pembuat & kredibilitasnya), <strong>Cek Fakta</strong> (bandingkan dengan data/lembaga resmi), <strong>Cek Konteks</strong> (apakah foto/video/kutipan dipakai di waktu & peristiwa yang benar), dan <strong>Cek Kejanggalan</strong> (judul sensasional, desakan viral, atau format aneh).',
+              '<strong>Dampak Hoaks</strong>: memicu kepanikan publik, merusak reputasi individu/lembaga, menyesatkan pengambilan keputusan, serta memperkeruh suasana sosial.'
+            ],
+            analogy: {
+              title: 'Analogi Tiket Konser & Peringatan Cuaca Lama',
+              text: 'Jadwal bus sekolah tahun lalu mungkin <em>akurat</em> untuk masa itu, tetapi sudah <strong>tidak terkini</strong> pada semester ini. Begitu pula potongan video banjir 3 tahun lalu yang dibagikan ulang seolah terjadi hari ini—itu pelanggaran <strong>konteks & waktu</strong> yang perlu dibongkar lewat 4C.'
+            },
+            quiz: [
+              {
+                q: 'Sebuah informasi jadwal ujian menggunakan jam yang benar pada tahun lalu, tetapi sudah berubah tahun ini. Pilar kualitas data mana yang tidak terpenuhi?',
+                options: [
+                  'Terkini (Up-to-date)',
+                  'Kompresi tinggi',
+                  'Anonimitas',
+                  'Redundansi'
+                ],
+                answer: 0,
+                explanation: 'Informasi yang sudah kedaluwarsa karena perubahan jadwal tidak memenuhi pilar Terkini (up-to-date).'
+              },
+              {
+                q: 'Saat menemukan pesan berantai yang menyertakan foto lama dari kota lain untuk menakut-nakuti warga, langkah utama dalam Teknik Detektif 4C adalah...',
+                options: [
+                  'Langsung meneruskan ke semua grup agar cepat viral',
+                  'Cek Konteks dan Cek Fakta dari sumber resmi',
+                  'Mengubah angka pada pesan tanpa memeriksa sumber',
+                  'Mengabaikan tanggal dan lokasi kejadian'
+                ],
+                answer: 1,
+                explanation: 'Memeriksa kesesuaian waktu/tempat kejadian (Cek Konteks) serta membandingkannya dengan sumber tepercaya (Cek Fakta) adalah inti pemeriksaan hoaks.'
+              },
+              {
+                q: 'Salah satu dampak negatif penyebaran hoaks di masyarakat adalah...',
+                options: [
+                  'Meningkatkan ketepatan keputusan darurat',
+                  'Memicu keresahan, kepanikan, dan miskonsepsi publik',
+                  'Menjamin seluruh data statistik menjadi valid',
+                  'Mempercepat verifikasi dokumen resmi'
+                ],
+                answer: 1,
+                explanation: 'Hoaks dapat menimbulkan kepanikan, merugikan pihak tertentu, dan membuat masyarakat mengambil keputusan yang keliru.'
+              }
+            ]
+          },
+          {
+            id: 'b1-s3',
+            title: 'Validasi & Verifikasi Data',
+            badge: 'Sub-materi 1.3',
+            summary: [
+              '<strong>Validasi Data</strong> adalah pemeriksaan otomatis atau berbasis aturan apakah data sesuai dengan format, tipe, panjang karakter, atau batas logika yang ditetapkan sistem (misalnya: NIK harus 16 digit angka, umur siswa SMA umumnya 14–19 tahun, email mengandung "@").',
+              '<strong>Verifikasi Data</strong> adalah pengecekan kesesuaian data dengan fakta sebenarnya atau dokumen/sumber otentik (misalnya: mencocokkan nama dan NIK pada formulir pendaftaran dengan Kartu Keluarga/KTP/Kartu Pelajar asli).',
+              'Data yang <em>valid</em> secara format belum tentu <em>terverifikasi</em> kebenarannya—keduanya saling melengkapi agar kualitas data terjaga.'
+            ],
+            analogy: {
+              title: 'Analogi Formulir Pendaftaran Ekstrakurikuler',
+              text: 'Kolom tanggal lahir diisi <code>31/02/2009</code> → gagal <strong>validasi</strong> karena Februari tidak punya tanggal 31. Kolom NIK diisi 16 digit angka <code>6371011234567890</code> → lolos validasi format, lalu perlu <strong>verifikasi</strong> dengan dokumen resmi apakah NIK tersebut benar milik siswa yang bersangkutan.'
+            },
+            quiz: [
+              {
+                q: 'Sistem formulir menolak isian umur "-5" atau "150" pada kolom usia siswa. Proses ini merupakan contoh dari...',
+                options: [
+                  'Validasi data',
+                  'Kompresi data',
+                  'Enkripsi data',
+                  'Visualisasi data'
+                ],
+                answer: 0,
+                explanation: 'Mengecek apakah nilai berada dalam rentang logis/aturan sistem adalah bentuk validasi data.'
+              },
+              {
+                q: 'Petugas memeriksa kesesuaian antara nomor induk dan nama siswa yang diketik di formulir dengan Kartu Pelajar aslinya. Kegiatan ini disebut...',
+                options: [
+                  'Validasi format',
+                  'Verifikasi data',
+                  'Sorting data',
+                  'Dekomposisi'
+                ],
+                answer: 1,
+                explanation: 'Verifikasi memastikan data sesuai dengan kenyataan atau dokumen sumber aslinya.'
+              },
+              {
+                q: 'Mengapa validasi saja tidak cukup tanpa verifikasi?',
+                options: [
+                  'Karena komputer tidak bisa mengecek panjang karakter',
+                  'Karena data bisa saja sesuai format (misal 16 digit), tetapi salah ketik atau milik orang lain',
+                  'Karena verifikasi menghapus seluruh data ganda',
+                  'Karena data valid selalu berupa gambar'
+                ],
+                answer: 1,
+                explanation: 'Suatu isian bisa tampak valid secara format/aturan, namun tetap keliru secara fakta sebelum diverifikasi dengan sumber tepercaya.'
+              }
+            ]
+          }
+        ],
+        caseStudy: {
+          title: 'Studi Kasus Interaktif: Investigasi Pesan Berantai Banjarbaru & Formulir Data Siswa',
+          scenarioBadge: 'Studi Kasus Bab 1',
+          context: `
+            <p class="mb-3">Bayangkan kamu dan tim jurnalistik sekolah di <strong>Banjarbaru</strong> menerima dua hal pada hari yang sama:</p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Kasus A — Pesan Berantai (Broadcast)</div>
+              <p class="text-sm text-slate-800 italic">
+                "DARURAT!! SEBARKAN CEPAT! Malam ini jam 21.00 WITA seluruh jalan protokol Banjarbaru akan ditutup total dan air PDAM mati 7 hari karena tanggul jebol besar-besaran! Segera borong stok sebanyak-banyaknya sebelum kehabisan! (Pesan diteruskan berkali-kali tanpa tautan instansi resmi)."
+              </p>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-1">Kasus B — Data Pendaftaran Lomba Informatika</div>
+              <p class="text-sm text-slate-800 mb-2">Sebuah formulir peserta memasukkan baris data berikut:</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse bg-white rounded-lg overflow-hidden border border-sky-200">
+                  <thead class="bg-sky-100 text-sky-900">
+                    <tr>
+                      <th class="p-2 text-left border-b border-sky-200">Nama</th>
+                      <th class="p-2 text-left border-b border-sky-200">NIK (16 digit)</th>
+                      <th class="p-2 text-left border-b border-sky-200">Umur</th>
+                      <th class="p-2 text-left border-b border-sky-200">Tanggal Daftar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border-b border-slate-100">Raka Pratama</td>
+                      <td class="p-2 border-b border-slate-100 font-mono">637104150809001</td>
+                      <td class="p-2 border-b border-slate-100">-16</td>
+                      <td class="p-2 border-b border-slate-100">30/02/2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `,
+          checklistItems: [
+            { id: 'chk-4c', label: 'Menerapkan Teknik Detektif 4C (Cek Sumber, Cek Fakta, Cek Konteks, Cek Kejanggalan) pada broadcast Banjarbaru' },
+            { id: 'chk-pilar', label: 'Mengevaluasi 3 Pilar Data Berkualitas (Akurat, Valid, Terkini) pada kedua kasus' },
+            { id: 'chk-nik', label: 'Menemukan kejanggalan NIK (hanya 15 digit, bukan 16 digit) pada formulir peserta' },
+            { id: 'chk-umur-tgl', label: 'Menemukan ketidakvalidan Umur (-16) dan Tanggal Daftar (30/02/2026, Februari tidak ada tanggal 30)' }
+          ],
+          questions: [
+            {
+              id: 'cs-q1',
+              label: '1. Analisis Pesan Berantai Banjarbaru (4C & Dampak Hoaks): Mengapa pesan tersebut patut diragukan dan apa risikonya jika langsung disebarkan?',
+              placeholder: 'Tuliskan analisis 4C (sumber tidak jelas, gaya panik/sensasional, belum terkonfirmasi instansi resmi) dan dampaknya...'
+            },
+            {
+              id: 'cs-q2',
+              label: '2. Analisis Validasi & Verifikasi Formulir: Kesalahan apa saja yang muncul pada data Raka Pratama dan bagaimana cara memperbaikinya?',
+              placeholder: 'Sebutkan masalah NIK 15 digit, umur negatif, dan tanggal 30 Februari, serta langkah validasi & verifikasinya...'
+            }
+          ],
+          discussion: `
+            <div class="space-y-3 text-sm text-slate-700">
+              <p><strong>Pembahasan Kasus A (Pesan Berantai Banjarbaru):</strong></p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Cek Kejanggalan &amp; Konteks:</strong> Menggunakan huruf kapital berlebihan, kata "DARURAT!!", ajakan panik ("borong stok"), serta label <em>forwarded/diteruskan</em> tanpa rujukan resmi pemerintah daerah, BPBD, atau pengelola air bersih.</li>
+                <li><strong>Cek Sumber &amp; Fakta:</strong> Wajib dikonfirmasi ke kanal resmi instansi terkait sebelum dipercaya atau dibagikan.</li>
+                <li><strong>Dampak Hoaks:</strong> Dapat memicu <em>panic buying</em>, kemacetan, serta keresahan warga.</li>
+              </ul>
+              <p><strong>Pembahasan Kasus B (Konsistensi &amp; Validasi Data Formulir):</strong></p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>NIK:</strong> Terdiri dari 15 digit (<code>637104150809001</code>), padahal standar NIK adalah <strong>16 digit</strong> → gagal validasi panjang karakter &amp; butuh verifikasi dokumen resmi.</li>
+                <li><strong>Umur:</strong> Bernilai <code>-16</code> → tidak valid secara logika/domain (usia tidak boleh negatif dan peserta lomba SMA seharusnya berada pada rentang usia pelajar yang wajar).</li>
+                <li><strong>Tanggal Daftar:</strong> Tertulis <code>30/02/2026</code> → tidak valid karena bulan Februari tidak memiliki tanggal 30 (maksimal 28 atau 29 pada tahun kabisat).</li>
+              </ul>
+            </div>
+          `
+        },
+        chapterQuiz: [
+          {
+            q: 'Manakah yang merupakan contoh paling tepat dari DATA?',
+            options: [
+              'Rekapitulasi kenaikan jumlah pengunjung perpustakaan sebesar 25% bulan ini',
+              'Angka kehadiran harian: 32, 30, 34, 29, 33',
+              'Kesimpulan bahwa jam belajar pagi meningkatkan fokus siswa',
+              'Rekomendasi penambahan buku fiksi ilmiah'
+            ],
+            answer: 1,
+            explanation: 'Deretan angka mentah kehadiran harian merupakan data sebelum diolah menjadi tren atau kesimpulan.'
+          },
+          {
+            q: 'Informasi menjadi bernilai bagi pengambil keputusan apabila...',
+            options: [
+              'Disimpan dalam format file yang sangat besar',
+              'Relevan, dapat dipahami, dan membantu menjawab kebutuhan atau masalah',
+              'Berisi banyak istilah teknis yang sulit dipahami',
+              'Disebarkan secepat mungkin tanpa diperiksa'
+            ],
+            answer: 1,
+            explanation: 'Informasi yang berguna harus relevan dengan konteks, jelas maknanya, dan mendukung pengambilan keputusan.'
+          },
+          {
+            q: 'Di bawah ini yang termasuk ke dalam 3 Pilar Data Berkualitas adalah...',
+            options: [
+              'Akurat, Valid, Terkini',
+              'Cepat, Viral, Rahasia',
+              'Panjang, Terenkripsi, Berwarna',
+              'Otomatis, Acak, Ganda'
+            ],
+            answer: 0,
+            explanation: '3 Pilar Data Berkualitas yang dibahas adalah Akurat, Valid, dan Terkini (up-to-date).'
+          },
+          {
+            q: 'Sebuah data nilai ujian diinput "105" pada skala 0–100. Data tersebut melanggar aspek...',
+            options: [
+              'Validitas rentang nilai',
+              'Kecepatan transmisi',
+              'Keterbacaan warna',
+              'Ukuran penyimpanan'
+            ],
+            answer: 0,
+            explanation: 'Nilai 105 berada di luar rentang valid 0–100 sehingga gagal validasi batas nilai.'
+          },
+          {
+            q: 'Langkah "Cek Konteks" dalam Teknik Detektif 4C bertujuan untuk...',
+            options: [
+              'Menghitung jumlah kata dalam sebuah pesan',
+              'Memastikan apakah waktu, lokasi, atau situasi asli sesuai dengan klaim pesan',
+              'Mengganti bahasa pesan menjadi bahasa asing',
+              'Menghapus semua gambar pada berita'
+            ],
+            answer: 1,
+            explanation: 'Cek Konteks memeriksa apakah bukti/foto/kutipan benar berasal dari peristiwa dan waktu yang diklaim.'
+          },
+          {
+            q: 'Mengapa data lama yang sudah tidak sesuai kondisi saat ini perlu diperbarui agar tetap berkualitas?',
+            options: [
+              'Agar memenuhi pilar Terkini (up-to-date)',
+              'Agar kapasitas memorinya bertambah',
+              'Agar tidak bisa dibaca orang lain',
+              'Agar berubah menjadi algoritma'
+            ],
+            answer: 0,
+            explanation: 'Data yang tidak mutakhir dapat menyesatkan jika digunakan pada situasi masa kini; pembaruan menjaga pilar Terkini.'
+          },
+          {
+            q: 'Perbedaan utama antara validasi dan verifikasi data adalah...',
+            options: [
+              'Validasi memeriksa kesesuaian aturan/format, verifikasi mencocokkan dengan fakta/sumber asli',
+              'Validasi hanya untuk teks, verifikasi hanya untuk angka',
+              'Verifikasi dilakukan sebelum data diketik, validasi setelah dihapus',
+              'Tidak ada perbedaan antara validasi dan verifikasi'
+            ],
+            answer: 0,
+            explanation: 'Validasi menguji aturan/format/logika data, sedangkan verifikasi menguji kebenarannya terhadap sumber/fakta tepercaya.'
+          },
+          {
+            q: 'Tanggal lahir "29/02/2025" pada formulir pendaftaran terdeteksi bermasalah karena...',
+            options: [
+              'Tahun 2025 bukan tahun kabisat sehingga Februari hanya sampai tanggal 28',
+              'Format tanggal harus menggunakan huruf Romawi',
+              'Bulan 02 berarti bulan Maret',
+              'Tanggal lahir tidak boleh berupa angka'
+            ],
+            answer: 0,
+            explanation: 'Tahun 2025 bukan kelipatan 4 (bukan tahun kabisat), sehingga tanggal 29 Februari tidak valid.'
+          },
+          {
+            q: 'Sikap paling tepat saat menerima broadcast darurat yang memicu kepanikan tanpa sumber resmi adalah...',
+            options: [
+              'Segera meneruskannya ke banyak grup untuk jaga-jaga',
+              'Menahan diri menyebarkan, melakukan 4C, dan mengecek kanal resmi',
+              'Mengubah isinya agar terdengar lebih dramatis',
+              'Menghapus akun media sosial selamanya'
+            ],
+            answer: 1,
+            explanation: 'Jangan ikut menyebarkan informasi belum terverifikasi; lakukan 4C dan rujuk sumber resmi.'
+          },
+          {
+            q: 'Contoh aktivitas verifikasi data siswa baru di sekolah adalah...',
+            options: [
+              'Membatasi kolom NISN agar hanya menerima angka',
+              'Mencocokkan data NISN dan nama pada formulir dengan rapor/ijazah/Kartu Keluarga',
+              'Memberi warna merah pada kolom yang kosong',
+              'Mengurutkan nama siswa dari A ke Z'
+            ],
+            answer: 1,
+            explanation: 'Mencocokkan data dengan dokumen resmi merupakan proses verifikasi kebenaran data.'
+          }
+        ]
+      },
+      {
+        id: 'bab-2',
+        code: 'Bab 2',
+        title: 'Berpikir Komputasional & Pengolahan Data',
+        shortTitle: 'Bab 2: Komputasional & Olah Data',
+        description:
+          'Menguasai 4 pilar Berpikir Komputasional (Dekomposisi, Pengenalan Pola, Abstraksi, Algoritma) serta tahapan sistematis pengolahan data dari pengumpulan hingga penyajian informasi.',
+        subtopics: [
+          {
+            id: 'b2-s1',
+            title: 'Konsep & 4 Pilar Berpikir Komputasional',
+            badge: 'Sub-materi 2.1',
+            summary: [
+              '<strong>Berpikir Komputasional (Computational Thinking)</strong> adalah cara berpikir logis, terstruktur, dan sistematis dalam merumuskan masalah serta solusinya sehingga dapat dijalankan secara efektif (baik oleh manusia maupun komputer).',
+              '<strong>Dekomposisi</strong>: memecah masalah besar dan kompleks menjadi bagian-bagian kecil yang lebih mudah dipahami dan dikerjakan.',
+              '<strong>Pengenalan Pola (Pattern Recognition)</strong>: menemukan persamaan, keteraturan, atau tren berulang di antara data atau bagian masalah.',
+              '<strong>Abstraksi</strong>: menyaring dan memfokuskan perhatian pada informasi penting yang relevan sambil mengabaikan detail yang tidak diperlukan untuk tujuan saat ini.',
+              '<strong>Algoritma</strong>: menyusun langkah-langkah berurutan, jelas, dan logis untuk menyelesaikan masalah secara konsisten.'
+            ],
+            analogy: {
+              title: 'Analogi Menyiapkan Pentas Seni Kelas X',
+              text: 'Memecah acara menjadi tim konsumsi, perlengkapan, pengisi acara, dan dokumentasi adalah <strong>dekomposisi</strong>. Melihat bahwa lagu akustik selalu butuh 2 mic dan 1 gitar akustik adalah <strong>pengenalan pola</strong>. Membuat rundown ringkas tanpa mencatat warna kaus kaki tiap kru adalah <strong>abstraksi</strong>. Menyusun urutan acara dari jam 08.00 sampai selesai adalah <strong>algoritma</strong>.'
+            },
+            quiz: [
+              {
+                q: 'Memecah proyek pembuatan aplikasi kasir kantin menjadi modul input barang, hitung total, cetak struk, dan rekap harian disebut...',
+                options: [
+                  'Abstraksi',
+                  'Dekomposisi',
+                  'Pengenalan pola',
+                  'Enkripsi'
+                ],
+                answer: 1,
+                explanation: 'Dekomposisi berarti membagi masalah besar menjadi sub-masalah atau bagian yang lebih kecil dan terkelola.'
+              },
+              {
+                q: 'Ketika membaca peta KRL atau rute bus kota, kita mengabaikan bentuk pohon atau warna cat rumah warga dan hanya melihat jalur, halte, serta stasiun. Ini adalah contoh...',
+                options: [
+                  'Abstraksi',
+                  'Dekomposisi',
+                  'Pengulangan tak hingga',
+                  'Validasi data'
+                ],
+                answer: 0,
+                explanation: 'Abstraksi menyaring detail yang tidak relevan untuk fokus pada informasi inti yang dibutuhkan.'
+              },
+              {
+                q: 'Menyadari bahwa setiap hari Jumat peminjaman buku sejarah di perpustakaan selalu melonjak dibanding hari lain merupakan penerapan...',
+                options: [
+                  'Pengenalan pola (Pattern Recognition)',
+                  'Abstraksi',
+                  'Kompilasi',
+                  'Verifikasi'
+                ],
+                answer: 0,
+                explanation: 'Mengidentifikasi keteraturan atau kecenderungan berulang pada data adalah pengenalan pola.'
+              }
+            ]
+          },
+          {
+            id: 'b2-s2',
+            title: 'Tahapan Pengolahan Data',
+            badge: 'Sub-materi 2.2',
+            summary: [
+              'Agar data mentah berubah menjadi informasi yang akurat dan bermanfaat, diperlukan tahapan pengolahan data yang terarah.',
+              'Tahapan umum pengolahan data meliputi: <strong>Pengumpulan Data</strong> (survei, formulir, sensor, pencatatan), <strong>Pembersihan &amp; Validasi/Verifikasi</strong> (menghapus duplikat, memperbaiki typo/format), <strong>Pengolahan/Analisis</strong> (mengelompokkan, menyortir, menghitung rata-rata/persentase, mencari tren), serta <strong>Penyajian &amp; Interpretasi</strong> (tabel, grafik, ringkasan kesimpulan).',
+              'Kesalahan pada tahap awal (seperti data kotor saat dikumpulkan) akan memengaruhi keandalan hasil pada tahap berikutnya (<em>garbage in, garbage out</em>).'
+            ],
+            analogy: {
+              title: 'Analogi Memasak Sayur Sup',
+              text: 'Membeli bahan di pasar adalah <strong>pengumpulan</strong>; membuang bagian sayuran yang layu dan mencucinya bersih adalah <strong>pembersihan</strong>; memotong dan merebus dengan bumbu adalah <strong>pengolahan</strong>; menyajikan di mangkuk siap santap adalah <strong>penyajian</strong>.'
+            },
+            quiz: [
+              {
+                q: 'Menghapus entri ganda dan memperbaiki salah ketik format tanggal sebelum menghitung rata-rata data termasuk tahap...',
+                options: [
+                  'Pembersihan & validasi data',
+                  'Penyajian grafik akhir',
+                  'Pengumpulan awal saja',
+                  'Penghapusan permanen seluruh dataset'
+                ],
+                answer: 0,
+                explanation: 'Membersihkan duplikat dan memperbaiki kesalahan format/nilai dilakukan pada tahap pembersihan dan validasi data.'
+              },
+              {
+                q: 'Mengubah tabel nilai 40 siswa menjadi diagram batang per rentang nilai bertujuan untuk...',
+                options: [
+                  'Menyembunyikan data dari pembaca',
+                  'Mempermudah penyajian dan pembacaan pola/informasi',
+                  'Menghilangkan nilai terendah secara otomatis',
+                  'Mengganti fungsi algoritma'
+                ],
+                answer: 1,
+                explanation: 'Visualisasi seperti grafik atau tabel ringkas membantu pembaca memahami informasi lebih cepat dan jelas.'
+              },
+              {
+                q: 'Prinsip "garbage in, garbage out" dalam pengolahan data berarti...',
+                options: [
+                  'Komputer selalu membuang sampah ke tempat sampah',
+                  'Jika data input buruk/tidak valid, maka hasil olahannya juga berisiko keliru atau tidak bermakna',
+                  'Data yang besar selalu menghasilkan informasi yang benar',
+                  'Data hanya bisa diolah sekali'
+                ],
+                answer: 1,
+                explanation: 'Kualitas keluaran (output) sangat bergantung pada kualitas masukan (input) yang diproses.'
+              }
+            ]
+          }
+        ],
+        chapterQuiz: [
+          {
+            q: 'Berpikir komputasional bukan berarti kita harus berpikir seperti robot tanpa empati, melainkan...',
+            options: [
+              'Cara menyusun masalah dan solusi secara logis, terstruktur, dan sistematis',
+              'Menghafal seluruh kode pemrograman di dunia',
+              'Selalu menggunakan komputer untuk setiap pekerjaan rumah',
+              'Menghindari langkah-langkah yang berurutan'
+            ],
+            answer: 0,
+            explanation: 'Berpikir komputasional adalah kerangka berpikir sistematis dan logis untuk merumuskan masalah serta solusinya.'
+          },
+          {
+            q: 'Langkah menyusun urutan instruksi langkah demi langkah untuk menyelesaikan tugas disebut...',
+            options: [
+              'Algoritma',
+              'Abstraksi',
+              'Dekomposisi',
+              'Redundansi'
+            ],
+            answer: 0,
+            explanation: 'Algoritma adalah rangkaian langkah-langkah logis dan berurutan untuk mencapai tujuan/solusi.'
+          },
+          {
+            q: 'Seorang siswa membagi tugas membuat laporan penelitian menjadi: mencari referensi, merancang kuesioner, mengolah data, dan menulis kesimpulan. Pilar yang dipakai adalah...',
+            options: [
+              'Dekomposisi',
+              'Abstraksi',
+              'Pengenalan pola',
+              'Validasi'
+            ],
+            answer: 0,
+            explanation: 'Memecah tugas besar menjadi bagian-bagian kecil yang terkelola adalah dekomposisi.'
+          },
+          {
+            q: 'Menyembunyikan kerumitan mesin di balik tombol "Play" dan "Pause" pada pemutar musik merupakan contoh...',
+            options: [
+              'Abstraksi',
+              'Dekomposisi',
+              'Pengenalan pola',
+              'Sorting'
+            ],
+            answer: 0,
+            explanation: 'Pengguna cukup berinteraksi dengan antarmuka sederhana tanpa perlu mengurus detail sinyal audio di baliknya (abstraksi).'
+          },
+          {
+            q: 'Menemukan bahwa setiap awal bulan pengeluaran listrik rumah tangga meningkat saat AC dinyalakan lebih lama adalah...',
+            options: [
+              'Pengenalan pola',
+              'Abstraksi',
+              'Dekomposisi',
+              'Verifikasi'
+            ],
+            answer: 0,
+            explanation: 'Mengenali keteraturan atau hubungan berulang pada data adalah pengenalan pola.'
+          },
+          {
+            q: 'Urutan tahapan pengolahan data yang paling logis adalah...',
+            options: [
+              'Penyajian → Pengumpulan → Pembersihan → Analisis',
+              'Pengumpulan → Pembersihan & Validasi → Pengolahan/Analisis → Penyajian',
+              'Analisis → Pengumpulan → Penyajian → Pembersihan',
+              'Pembersihan → Penyajian → Pengumpulan → Analisis'
+            ],
+            answer: 1,
+            explanation: 'Data dikumpulkan terlebih dahulu, dibersihkan/divalidasi, diolah/dianalisis, lalu disajikan.'
+          },
+          {
+            q: 'Apa tujuan utama tahap pembersihan data (data cleaning)?',
+            options: [
+              'Menangani data duplikat, kosong yang tidak wajar, atau salah format',
+              'Menambah jumlah baris data secara acak',
+              'Mengubah semua huruf menjadi huruf kapital tanpa alasan',
+              'Menghapus seluruh kolom penting'
+            ],
+            answer: 0,
+            explanation: 'Data cleaning memastikan data bebas dari duplikasi, anomali, dan kesalahan format sebelum dianalisis.'
+          },
+          {
+            q: 'Dalam menyusun algoritma, syarat penting yang harus dipenuhi adalah...',
+            options: [
+              'Langkah ambigu dan bisa ditafsirkan bebas',
+              'Langkah jelas, terdefinisi dengan baik, berurutan, dan berakhir (memiliki kondisi berhenti)',
+              'Jumlah langkah harus selalu ganjil',
+              'Tidak boleh menggunakan percabangan atau perulangan'
+            ],
+            answer: 1,
+            explanation: 'Algoritma yang baik memiliki instruksi yang jelas, terurut, dan dapat selesai dalam jumlah langkah berhingga.'
+          },
+          {
+            q: 'Manakah contoh penerapan abstraksi saat membuat jadwal piket kelas?',
+            options: [
+              'Mencatat nama siswa, hari piket, dan area tugas, tanpa mencatat merek sapu yang dipakai',
+              'Menulis ulang seluruh biografi setiap anggota kelas',
+              'Menghitung luas seluruh gedung sekolah',
+              'Menyalin kamus bahasa Indonesia'
+            ],
+            answer: 0,
+            explanation: 'Hanya mencatat informasi yang relevan untuk jadwal piket dan mengabaikan detail yang tidak dibutuhkan.'
+          },
+          {
+            q: 'Mengapa pengenalan pola membantu mempercepat pemecahan masalah?',
+            options: [
+              'Karena pola yang sudah dikenali memungkinkan kita menerapkan strategi serupa yang terbukti efektif',
+              'Karena pola membuat kita tidak perlu memeriksa hasil akhir',
+              'Karena pola menghapus kebutuhan akan data',
+              'Karena pola selalu mengubah masalah menjadi acak'
+            ],
+            answer: 0,
+            explanation: 'Mengenali pola memungkinkan pemanfaatan solusi/strategi yang sudah dipahami pada kasus berpola sama.'
+          }
+        ]
+      },
+      {
+        id: 'bab-3',
+        code: 'Bab 3',
+        title: 'Konsep Algoritma & Struktur Data (Stack & Queue)',
+        shortTitle: 'Bab 3: Algoritma, Stack & Queue',
+        description:
+          'Memahami konsep dan ciri algoritma yang baik, serta cara kerja struktur data linier Stack (LIFO: Push, Pop, Peek) dan Queue (FIFO: Enqueue, Dequeue, Peek/Front).',
+        subtopics: [
+          {
+            id: 'b3-s1',
+            title: 'Konsep & Ciri Algoritma',
+            badge: 'Sub-materi 3.1',
+            summary: [
+              '<strong>Algoritma</strong> adalah urutan langkah-langkah logis yang sistematis dan berhingga untuk menyelesaikan suatu masalah atau mencapai tujuan tertentu.',
+              'Ciri-ciri algoritma yang baik antara lain: memiliki <strong>input</strong> (0 atau lebih masukan), memiliki <strong>output</strong> (minimal 1 keluaran/hasil), <strong>definiteness/kejelasan</strong> (setiap langkah tidak ambigu), <strong>finiteness/keterbatasan langkah</strong> (pasti berhenti setelah sejumlah langkah tertentu), dan <strong>effectiveness</strong> (setiap langkah dapat dikerjakan secara nyata).'
+            ],
+            analogy: {
+              title: 'Analogi Resep Membuat Teh Manis Hangat',
+              text: 'Bahan seperti air panas, teh celup, dan gula adalah <strong>input</strong>. Langkah mencelupkan teh, mengaduk, dan menambahkan gula sesuai takaran adalah instruksi yang jelas. Hasil segelas teh manis siap minum adalah <strong>output</strong>.'
+            },
+            quiz: [
+              {
+                q: 'Ciri algoritma yang menyatakan bahwa setiap langkah harus jelas, pasti, dan tidak bermakna ganda disebut...',
+                options: [
+                  'Definiteness (Kejelasan)',
+                  'Randomness (Keacakan)',
+                  'Infinite loop',
+                  'Redundancy'
+                ],
+                answer: 0,
+                explanation: 'Definiteness berarti setiap instruksi harus tegas dan tidak ambigu.'
+              },
+              {
+                q: 'Mengapa algoritma harus memiliki sifat finiteness (berhingga)?',
+                options: [
+                  'Agar proses berjalan selamanya tanpa henti',
+                  'Agar algoritma pasti selesai dan memberikan hasil dalam waktu/langkah yang terbatas',
+                  'Agar tidak memerlukan input sama sekali',
+                  'Agar hanya bisa dijalankan satu kali seumur hidup'
+                ],
+                answer: 1,
+                explanation: 'Algoritma harus berhenti setelah menjalankan sejumlah langkah berhingga agar tidak macet/berputar selamanya.'
+              },
+              {
+                q: 'Dalam sebuah algoritma menghitung luas persegi panjang (panjang × lebar), manakah yang termasuk input?',
+                options: [
+                  'Nilai panjang dan lebar',
+                  'Rumus keliling lingkaran',
+                  'Warna latar layar monitor',
+                  'Nama pembuat program'
+                ],
+                answer: 0,
+                explanation: 'Panjang dan lebar adalah masukan (input) yang diproses untuk menghasilkan luas (output).'
+              }
+            ]
+          },
+          {
+            id: 'b3-s2',
+            title: 'Struktur Data Stack (LIFO: Push, Pop, Peek)',
+            badge: 'Sub-materi 3.2',
+            summary: [
+              '<strong>Stack (Tumpukan)</strong> adalah struktur data yang mengikuti prinsip <strong>LIFO (Last In, First Out)</strong>: elemen yang <em>terakhir masuk</em> akan menjadi elemen yang <em>pertama keluar</em>.',
+              'Operasi utama pada Stack: <strong>Push</strong> (menambahkan elemen ke posisi paling atas/top), <strong>Pop</strong> (mengambil/menghapus elemen paling atas/top), dan <strong>Peek / Top</strong> (melihat elemen paling atas tanpa menghapusnya).'
+            ],
+            analogy: {
+              title: 'Analogi Tumpukan Piring & Tombol Undo (Ctrl+Z)',
+              text: 'Pada tumpukan piring di kantin, piring yang baru diletakkan di paling atas akan pertama kali diambil. Begitu juga fitur <strong>Undo</strong> pada editor teks: tindakan terakhir yang kamu lakukan akan dibatalkan terlebih dahulu.'
+            },
+            quiz: [
+              {
+                q: 'Prinsip kerja utama pada struktur data Stack adalah...',
+                options: [
+                  'FIFO (First In, First Out)',
+                  'LIFO (Last In, First Out)',
+                  'Random Access',
+                  'Priority Only'
+                ],
+                answer: 1,
+                explanation: 'Stack menggunakan prinsip LIFO (Last In, First Out)—yang terakhir masuk keluar pertama.'
+              },
+              {
+                q: 'Jika elemen A, B, C di-Push berurutan ke dalam Stack kosong, lalu dilakukan satu kali Pop, elemen manakah yang keluar?',
+                options: [
+                  'A',
+                  'B',
+                  'C',
+                  'Tidak ada yang keluar'
+                ],
+                answer: 2,
+                explanation: 'C berada di posisi paling atas (terakhir di-Push), sehingga Pop akan mengeluarkan C.'
+              },
+              {
+                q: 'Operasi untuk melihat elemen teratas Stack tanpa menghapusnya disebut...',
+                options: [
+                  'Peek',
+                  'Enqueue',
+                  'Dequeue',
+                  'Clear All'
+                ],
+                answer: 0,
+                explanation: 'Peek (atau Top) mengintip/melihat elemen paling atas tanpa mengubah isi Stack.'
+              }
+            ]
+          },
+          {
+            id: 'b3-s3',
+            title: 'Struktur Data Queue (FIFO: Enqueue, Dequeue, Peek/Front)',
+            badge: 'Sub-materi 3.3',
+            summary: [
+              '<strong>Queue (Antrean)</strong> adalah struktur data yang mengikuti prinsip <strong>FIFO (First In, First Out)</strong>: elemen yang <em>pertama masuk</em> (di bagian depan/front) akan menjadi elemen yang <em>pertama keluar</em>.',
+              'Operasi utama pada Queue: <strong>Enqueue</strong> (menambahkan elemen baru ke bagian belakang/rear), <strong>Dequeue</strong> (mengambil/menghapus elemen dari bagian depan/front), dan <strong>Peek / Front</strong> (melihat elemen terdepan yang akan dilayani tanpa menghapusnya).'
+            ],
+            analogy: {
+              title: 'Analogi Antrean Loket & Antrean Cetak Printer',
+              text: 'Siswa yang datang paling awal di antrean kantin atau loket tiket dilayani lebih dulu. Demikian pula antrean dokumen pada printer: dokumen yang dikirim pertama kali dicetak lebih awal.'
+            },
+            quiz: [
+              {
+                q: 'Prinsip kerja utama pada struktur data Queue adalah...',
+                options: [
+                  'LIFO (Last In, First Out)',
+                  'FIFO (First In, First Out)',
+                  'FILO (First In, Last Out)',
+                  'Sorted Order'
+                ],
+                answer: 1,
+                explanation: 'Queue bekerja secara FIFO (First In, First Out)—yang pertama masuk keluar pertama.'
+              },
+              {
+                q: 'Jika antrean (Queue) kosong lalu dilakukan Enqueue("Ani"), Enqueue("Budi"), Enqueue("Citra"), kemudian Dequeue(), siapa yang keluar?',
+                options: [
+                  'Citra',
+                  'Budi',
+                  'Ani',
+                  'Tidak ada'
+                ],
+                answer: 2,
+                explanation: '"Ani" masuk paling awal di bagian depan antrean, sehingga Dequeue akan mengeluarkan "Ani".'
+              },
+              {
+                q: 'Istilah untuk menambahkan data baru ke bagian belakang Queue adalah...',
+                options: [
+                  'Enqueue',
+                  'Dequeue',
+                  'Pop',
+                  'Peek Top'
+                ],
+                answer: 0,
+                explanation: 'Enqueue menambahkan elemen ke belakang (rear) Queue, sedangkan Dequeue mengeluarkan dari depan (front).'
+              }
+            ]
+          }
+        ],
+        chapterQuiz: [
+          {
+            q: 'Urutan langkah logis dan berhingga untuk menyelesaikan masalah disebut...',
+            options: [
+              'Algoritma',
+              'Hardware',
+              'Database',
+              'Browser'
+            ],
+            answer: 0,
+            explanation: 'Algoritma adalah serangkaian langkah logis yang sistematis dan berhingga untuk memecahkan masalah.'
+          },
+          {
+            q: 'Fitur "Back" pada riwayat penjelajahan web (browser) paling tepat dimodelkan menggunakan struktur data...',
+            options: [
+              'Stack (LIFO)',
+              'Queue (FIFO)',
+              'Tabel perkalian',
+              'Kalender'
+            ],
+            answer: 0,
+            explanation: 'Halaman yang terakhir dikunjungi akan kembali dibuka terlebih dahulu saat menekan Back—sesuai prinsip LIFO pada Stack.'
+          },
+          {
+            q: 'Sistem antrean nomor layanan pelanggan di bank/puskesmas paling tepat menggunakan struktur data...',
+            options: [
+              'Queue (FIFO)',
+              'Stack (LIFO)',
+              'Binary Search',
+              'Bubble Sort'
+            ],
+            answer: 0,
+            explanation: 'Pelanggan dilayani sesuai urutan kedatangan (First In, First Out) seperti pada Queue.'
+          },
+          {
+            q: 'Operasi Pop pada Stack berfungsi untuk...',
+            options: [
+              'Menghapus dan mengembalikan elemen paling atas',
+              'Menambahkan elemen baru ke paling atas',
+              'Mengurutkan seluruh isi Stack dari kecil ke besar',
+              'Menghapus elemen paling bawah'
+            ],
+            answer: 0,
+            explanation: 'Pop mengambil/menghapus elemen pada posisi teratas (top) dari Stack.'
+          },
+          {
+            q: 'Operasi Dequeue pada Queue berfungsi untuk...',
+            options: [
+              'Mengambil/menghapus elemen dari bagian depan (front)',
+              'Menambahkan elemen ke bagian paling depan',
+              'Mengintip elemen terakhir',
+              'Menggandakan seluruh elemen'
+            ],
+            answer: 0,
+            explanation: 'Dequeue mengeluarkan elemen yang berada di posisi terdepan (front) pada Queue.'
+          },
+          {
+            q: 'Jika Stack berisi [10, 20, 30] dengan 30 di paling atas, lalu dilakukan Push(40) dan Peek(), nilai yang dikembalikan Peek() adalah...',
+            options: [
+              '40',
+              '30',
+              '10',
+              '20'
+            ],
+            answer: 0,
+            explanation: 'Push(40) menempatkan 40 di puncak Stack; Peek() melihat puncak tersebut (40) tanpa menghapusnya.'
+          },
+          {
+            q: 'Jika Queue berisi [A, B, C] dengan A di depan, lalu dilakukan Dequeue() diikuti Enqueue(D) dan Peek/Front(), elemen terdepan saat ini adalah...',
+            options: [
+              'B',
+              'A',
+              'C',
+              'D'
+            ],
+            answer: 0,
+            explanation: 'Dequeue() mengeluarkan A sehingga B menjadi terdepan; Enqueue(D) masuk di belakang C, sehingga elemen terdepan tetap B.'
+          },
+          {
+            q: 'Sebuah langkah algoritma yang tidak memiliki batas berhenti (berputar selamanya) melanggar ciri...',
+            options: [
+              'Finiteness',
+              'Input',
+              'Output',
+              'Penyimpanan'
+            ],
+            answer: 0,
+            explanation: 'Finiteness mensyaratkan algoritma berhenti setelah jumlah langkah yang berhingga.'
+          },
+          {
+            q: 'Manakah pasangan istilah yang tepat untuk Stack?',
+            options: [
+              'LIFO — Push & Pop',
+              'FIFO — Enqueue & Dequeue',
+              'LIFO — Enqueue & Dequeue',
+              'FIFO — Push & Pop'
+            ],
+            answer: 0,
+            explanation: 'Stack berprinsip LIFO dengan operasi utama seperti Push, Pop, dan Peek.'
+          },
+          {
+            q: 'Manakah pasangan istilah yang tepat untuk Queue?',
+            options: [
+              'FIFO — Enqueue & Dequeue',
+              'LIFO — Push & Pop',
+              'LIFO — Dequeue & Peek',
+              'FIFO — Push & Pop'
+            ],
+            answer: 0,
+            explanation: 'Queue berprinsip FIFO dengan operasi utama seperti Enqueue, Dequeue, dan Peek/Front.'
+          }
+        ]
+      },
+      {
+        id: 'bab-4',
+        code: 'Bab 4',
+        title: 'Algoritma Searching & Sorting',
+        shortTitle: 'Bab 4: Searching & Sorting',
+        description:
+          'Memahami algoritma pencarian data (Linear Search dan Binary Search beserta syarat urutannya) serta algoritma pengurutan data (Bubble Sort dan Insertion Sort).',
+        subtopics: [
+          {
+            id: 'b4-s1',
+            title: 'Linear Search & Binary Search',
+            badge: 'Sub-materi 4.1',
+            summary: [
+              '<strong>Linear Search (Sequential Search)</strong> memeriksa elemen data satu per satu secara berurutan dari awal hingga akhir sampai target ditemukan atau daftar habis. Kelebihannya: <strong>tidak mensyaratkan data harus terurut</strong>, namun bisa lambat jika data sangat banyak.',
+              '<strong>Binary Search (Pencarian Biner)</strong> bekerja dengan membagi ruang pencarian menjadi dua bagian berdasarkan elemen tengah (<em>mid</em>), membandingkan nilai tengah dengan target, lalu membuang setengah bagian yang tidak mungkin memuat target. <strong>Syarat mutlak: data harus sudah terurut!</strong>'
+            ],
+            analogy: {
+              title: 'Analogi Mencari Kata di Kamus & Nomor Halaman',
+              text: 'Mencari nama pada daftar hadir acak dengan memeriksa satu per satu dari baris pertama adalah <strong>Linear Search</strong>. Mencari kata "Komputer" di kamus tebal dengan membuka bagian tengah lalu mengarah ke kiri atau kanan sesuai urutan abjad adalah <strong>Binary Search</strong>.'
+            },
+            quiz: [
+              {
+                q: 'Syarat utama agar algoritma Binary Search dapat digunakan dengan benar adalah...',
+                options: [
+                  'Data harus sudah terurut (ascending atau descending)',
+                  'Jumlah data harus selalu ganjil',
+                  'Semua elemen data harus berupa bilangan genap',
+                  'Data harus disimpan dalam bentuk Stack'
+                ],
+                answer: 0,
+                explanation: 'Binary Search membuang separuh bagian berdasarkan perbandingan dengan nilai tengah, sehingga data wajib terurut.'
+              },
+              {
+                q: 'Kapan Linear Search lebih tepat digunakan dibanding Binary Search?',
+                options: [
+                  'Ketika data belum terurut dan tidak ingin diurutkan terlebih dahulu',
+                  'Ketika data selalu berjumlah jutaan dan sudah terurut rapi',
+                  'Ketika hanya ingin mengecek elemen paling tengah saja',
+                  'Ketika data hanya boleh diakses secara LIFO'
+                ],
+                answer: 0,
+                explanation: 'Linear Search dapat bekerja pada data yang acak/belum terurut.'
+              },
+              {
+                q: 'Pada array terurut [10, 20, 30, 40, 50, 60, 70], jika mencari nilai 60 dengan Binary Search, elemen tengah pertama (indeks 3) adalah...',
+                options: [
+                  '40',
+                  '30',
+                  '50',
+                  '60'
+                ],
+                answer: 0,
+                explanation: 'Dari 7 elemen (indeks 0 s.d. 6), indeks tengah pertama adalah 3 yang bernilai 40; karena 60 > 40, pencarian berlanjut ke separuh kanan.'
+              }
+            ]
+          },
+          {
+            id: 'b4-s2',
+            title: 'Bubble Sort & Insertion Sort',
+            badge: 'Sub-materi 4.2',
+            summary: [
+              '<strong>Bubble Sort</strong> mengurutkan data dengan membandingkan pasangan elemen yang bersebelahan dan menukarnya (<em>swap</em>) bila urutannya belum sesuai, sehingga nilai yang lebih besar/kecil "mengapung" ke posisinya di tiap putaran (<em>pass</em>).',
+              '<strong>Insertion Sort</strong> membangun bagian daftar yang terurut sedikit demi sedikit dengan mengambil elemen berikutnya lalu menyisipkannya (<em>insert</em>) ke posisi yang tepat di antara elemen-elemen sebelumnya yang sudah terurut—mirip menyusun kartu remi di tangan.'
+            ],
+            analogy: {
+              title: 'Analogi Menyusun Kartu Remi & Gelembung Udara',
+              text: 'Mengambil kartu satu per satu dan menyelipkannya di urutan yang pas di tangan adalah <strong>Insertion Sort</strong>. Membandingkan dua angka bersebelahan dan menukarnya berulang hingga ujung adalah <strong>Bubble Sort</strong>.'
+            },
+            quiz: [
+              {
+                q: 'Cara kerja utama algoritma Bubble Sort adalah...',
+                options: [
+                  'Membandingkan elemen yang bersebelahan dan menukarnya jika belum sesuai urutan',
+                  'Membagi data menjadi tiga tumpukan terpisah tanpa membandingkan',
+                  'Menghapus seluruh elemen yang sama',
+                  'Mencari nilai maksimum lalu membuangnya'
+                ],
+                answer: 0,
+                explanation: 'Bubble Sort membandingkan pasangan elemen bersebelahan (adjacent) dan melakukan pertukaran bila perlu.'
+              },
+              {
+                q: 'Analogi paling dekat untuk algoritma Insertion Sort adalah...',
+                options: [
+                  'Menyusun kartu di tangan dengan menyisipkan tiap kartu ke posisi urutnya',
+                  'Mengocok kartu secara acak',
+                  'Membuka halaman kamus di tengah saja',
+                  'Mengantre di loket tiket'
+                ],
+                answer: 0,
+                explanation: 'Insertion Sort mengambil elemen lalu menyisipkannya ke posisi yang tepat pada bagian yang sudah terurut, seperti menyusun kartu.'
+              },
+              {
+                q: 'Jika data [5, 1, 4, 2] diurutkan naik (ascending) menggunakan Bubble Sort, pada langkah pertama (membandingkan 5 dan 1), apa yang terjadi?',
+                options: [
+                  '5 dan 1 ditukar menjadi [1, 5, 4, 2]',
+                  'Tidak ada pertukaran karena 5 < 1',
+                  'Angka 4 langsung dipindah ke paling depan',
+                  'Pencarian dihentikan'
+                ],
+                answer: 0,
+                explanation: 'Karena 5 > 1 dan urutan yang diinginkan naik (ascending), 5 dan 1 ditukar menjadi [1, 5, 4, 2].'
+              }
+            ]
+          }
+        ],
+        chapterQuiz: [
+          {
+            q: 'Algoritma yang mencari data dengan memeriksa elemen satu per satu dari awal sampai akhir disebut...',
+            options: [
+              'Linear Search',
+              'Binary Search',
+              'Insertion Sort',
+              'Bubble Sort'
+            ],
+            answer: 0,
+            explanation: 'Linear Search menelusuri data secara berurutan satu demi satu.'
+          },
+          {
+            q: 'Binary Search membagi area pencarian menjadi dua bagian pada setiap langkah dengan cara...',
+            options: [
+              'Membandingkan target dengan elemen tengah (mid)',
+              'Menghapus elemen pertama dan terakhir secara acak',
+              'Mengurutkan ulang seluruh data setiap kali menebak',
+              'Menghitung rata-rata semua data lalu berhenti'
+            ],
+            answer: 0,
+            explanation: 'Binary Search mengecek elemen tengah lalu membuang setengah bagian yang tidak relevan.'
+          },
+          {
+            q: 'Mengapa Binary Search tidak dapat langsung diterapkan pada daftar nilai acak [88, 12, 54, 99, 23]?',
+            options: [
+              'Karena data belum terurut',
+              'Karena jumlah datanya kurang dari 10',
+              'Karena angkanya berupa bilangan bulat',
+              'Karena tidak menggunakan bahasa Inggris'
+            ],
+            answer: 0,
+            explanation: 'Binary Search mensyaratkan data dalam keadaan terurut.'
+          },
+          {
+            q: 'Pada Linear Search dengan daftar [7, 14, 21, 28, 35], berapa kali perbandingan dilakukan untuk menemukan angka 21 jika mulai dari indeks 0?',
+            options: [
+              '3 kali (memeriksa 7, 14, lalu 21)',
+              '1 kali',
+              '5 kali',
+              '0 kali'
+            ],
+            answer: 0,
+            explanation: 'Perbandingan ke-1 cek 7, ke-2 cek 14, ke-3 cek 21 (ditemukan).'
+          },
+          {
+            q: 'Algoritma pengurutan yang bekerja dengan menyisipkan elemen ke posisi yang tepat pada bagian yang sudah terurut adalah...',
+            options: [
+              'Insertion Sort',
+              'Linear Search',
+              'Binary Search',
+              'Queue Enqueue'
+            ],
+            answer: 0,
+            explanation: 'Insertion Sort menyisipkan (insert) elemen ke posisi yang sesuai pada bagian terurut.'
+          },
+          {
+            q: 'Pada Bubble Sort mengurutkan naik (ascending), elemen terbesar pada putaran pertama cenderung bergerak ke arah...',
+            options: [
+              'Paling kanan / akhir daftar',
+              'Paling kiri / awal daftar',
+              'Tengah daftar',
+              'Keluar dari array'
+            ],
+            answer: 0,
+            explanation: 'Dengan membandingkan elemen bersebelahan dan menukar jika kiri > kanan, nilai terbesar terdorong ke posisi paling akhir pada putaran pertama.'
+          },
+          {
+            q: 'Jika data sudah hampir terurut, algoritma pengurutan manakah yang dikenal sangat efisien dalam menyisipkan elemen ke posisinya?',
+            options: [
+              'Insertion Sort',
+              'Pencarian biner acak',
+              'Penghapusan tanpa syarat',
+              'Pengacakan ulang'
+            ],
+            answer: 0,
+            explanation: 'Insertion Sort bekerja efisien ketika data sudah terurut atau hampir terurut karena hanya sedikit pergeseran yang dibutuhkan.'
+          },
+          {
+            q: 'Perbedaan utama antara Searching dan Sorting adalah...',
+            options: [
+              'Searching mencari keberadaan/posisi data, sedangkan Sorting mengatur urutan data',
+              'Searching hanya untuk angka, Sorting hanya untuk huruf',
+              'Searching selalu mengubah urutan data, Sorting tidak pernah',
+              'Tidak ada perbedaan antara keduanya'
+            ],
+            answer: 0,
+            explanation: 'Searching bertujuan menemukan data tertentu, sedangkan Sorting menyusun data menurut aturan urutan tertentu.'
+          },
+          {
+            q: 'Pada Binary Search untuk data terurut [5, 10, 15, 20, 25, 30], jika target adalah 10 dan elemen tengah pertama adalah 15, maka pencarian berikutnya fokus pada...',
+            options: [
+              'Bagian kiri dari 15 ([5, 10])',
+              'Bagian kanan dari 15 ([20, 25, 30])',
+              'Seluruh array tanpa perubahan',
+              'Menghapus angka 10'
+            ],
+            answer: 0,
+            explanation: 'Karena 10 < 15, target berada di sebelah kiri elemen tengah 15.'
+          },
+          {
+            q: 'Istilah "swap" pada algoritma Bubble Sort merujuk pada...',
+            options: [
+              'Pertukaran posisi dua elemen yang dibandingkan',
+              'Penghapusan seluruh isi memori',
+              'Pencetakan hasil ke layar',
+              'Penghentian program secara paksa'
+            ],
+            answer: 0,
+            explanation: 'Swap berarti menukar posisi dua nilai/elemen.'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'informatika_kelas_x_progress_v1';
+
+    function getDefaultState() {
+      return {
+        activeChapterId: 'bab-1',
+        activeSubtopicId: 'b1-s1',
+        activeView: 'subtopic', // 'subtopic' | 'casestudy' | 'chapterQuiz'
+        readSubtopics: {}, // { [subtopicId]: true }
+        subQuizAnswers: {}, // { [subtopicId]: { [qIndex]: chosenOptionIndex } }
+        chapterQuizAnswers: {}, // { [chapterId]: { [qIndex]: chosenOptionIndex } }
+        caseStudy: {
+          checked: {}, // { [checkId]: boolean }
+          notes: {}, // { [questionId]: string }
+          showDiscussion: false
+        }
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          caseStudy: {
+            ...getDefaultState().caseStudy,
+            ...(parsed.caseStudy || {})
+          }
+        };
+      } catch (err) {
+        console.warn('Gagal memuat progress dari localStorage:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Gagal menyimpan progress ke localStorage:', err);
+      }
+    }
+
+    function showToast(message, isSuccess = true) {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const msg = document.getElementById('toastMessage');
+      if (!box || !icon || !msg) return;
+      icon.textContent = isSuccess ? '✓' : '!';
+      icon.className = isSuccess ? 'text-emerald-400 font-bold text-base' : 'text-amber-400 font-bold text-base';
+      msg.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * =========================================================================
+     * PERHITUNGAN PROGRESS & SKOR REAL-TIME
+     * =========================================================================
+     */
+    function computeMetrics() {
+      let totalSubtopics = 0;
+      let completedSubtopics = 0;
+
+      let totalQuestions = 0;
+      let earnedPoints = 0;
+
+      let completedChapterQuizzes = 0;
+
+      COURSE_DATA.forEach((chapter) => {
+        // Sub-materi
+        chapter.subtopics.forEach((sub) => {
+          totalSubtopics += 1;
+          const subAns = appState.subQuizAnswers[sub.id] || {};
+          const allSubAnswered = sub.quiz.length > 0 && sub.quiz.every((_, idx) => typeof subAns[idx] === 'number');
+          const isSubDone = Boolean(appState.readSubtopics[sub.id]) || allSubAnswered;
+          if (isSubDone) completedSubtopics += 1;
+
+          // Skor kuis sub-materi
+          sub.quiz.forEach((qItem, qIdx) => {
+            totalQuestions += 1;
+            if (subAns[qIdx] === qItem.answer) {
+              earnedPoints += 1;
+            }
+          });
+        });
+
+        // Kuis akhir bab (10 soal)
+        const chAns = appState.chapterQuizAnswers[chapter.id] || {};
+        const allChAnswered = chapter.chapterQuiz.length > 0 && chapter.chapterQuiz.every((_, idx) => typeof chAns[idx] === 'number');
+        if (allChAnswered) completedChapterQuizzes += 1;
+
+        chapter.chapterQuiz.forEach((qItem, qIdx) => {
+          totalQuestions += 1;
+          if (chAns[qIdx] === qItem.answer) {
+            earnedPoints += 1;
+          }
+        });
+      });
+
+      // Studi kasus di Bab 1 memberi bobot progres tambahan
+      const ch1 = COURSE_DATA[0];
+      const totalChecks = ch1.caseStudy.checklistItems.length;
+      const checkedCount = ch1.caseStudy.checklistItems.filter((item) => Boolean(appState.caseStudy.checked[item.id])).length;
+      const notesCount = ch1.caseStudy.questions.filter((q) => (appState.caseStudy.notes[q.id] || '').trim().length > 0).length;
+      const caseStudyFraction = Math.min(
+        1,
+        (checkedCount + notesCount + (appState.caseStudy.showDiscussion ? 1 : 0)) / (totalChecks + ch1.caseStudy.questions.length + 1)
+      );
+
+      // Total unit progres: semua sub-materi + semua kuis akhir bab + 1 studi kasus
+      const totalUnits = totalSubtopics + COURSE_DATA.length + 1;
+      const completedUnits = completedSubtopics + completedChapterQuizzes + caseStudyFraction;
+      const progressPct = Math.round((completedUnits / totalUnits) * 100);
+
+      return {
+        totalSubtopics,
+        completedSubtopics,
+        totalChapterQuizzes: COURSE_DATA.length,
+        completedChapterQuizzes,
+        totalQuestions,
+        earnedPoints,
+        progressPct
+      };
+    }
+
+    function getSubQuizScore(sub) {
+      const ans = appState.subQuizAnswers[sub.id] || {};
+      let correct = 0;
+      let answered = 0;
+      sub.quiz.forEach((item, idx) => {
+        if (typeof ans[idx] === 'number') {
+          answered += 1;
+          if (ans[idx] === item.answer) correct += 1;
+        }
+      });
+      return { correct, answered, total: sub.quiz.length };
+    }
+
+    function getChapterQuizScore(chapter) {
+      const ans = appState.chapterQuizAnswers[chapter.id] || {};
+      let correct = 0;
+      let answered = 0;
+      chapter.chapterQuiz.forEach((item, idx) => {
+        if (typeof ans[idx] === 'number') {
+          answered += 1;
+          if (ans[idx] === item.answer) correct += 1;
+        }
+      });
+      return { correct, answered, total: chapter.chapterQuiz.length };
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING KOMPONEN (NAVIGASI, RANGKUMAN, KUIS, STUDI KASUS, PROGRESS)
+     * =========================================================================
+     */
+    function renderProgressUI() {
+      const m = computeMetrics();
+      const pctStr = `${m.progressPct}%`;
+
+      const headerPct = document.getElementById('headerProgressPct');
+      const headerBar = document.getElementById('headerProgressBar');
+      const headerScore = document.getElementById('headerScoreSummary');
+      const sidebarPct = document.getElementById('sidebarProgressPct');
+      const sidebarBar = document.getElementById('sidebarProgressBar');
+      const subCountEl = document.getElementById('completedSubCount');
+      const chQuizCountEl = document.getElementById('completedChapterQuizCount');
+
+      if (headerPct) headerPct.textContent = pctStr;
+      if (headerBar) headerBar.style.width = pctStr;
+      if (headerScore) headerScore.textContent = `${m.earnedPoints} / ${m.totalQuestions} Poin`;
+      if (sidebarPct) sidebarPct.textContent = pctStr;
+      if (sidebarBar) sidebarBar.style.width = pctStr;
+      if (subCountEl) subCountEl.textContent = `${m.completedSubtopics}/${m.totalSubtopics}`;
+      if (chQuizCountEl) chQuizCountEl.textContent = `${m.completedChapterQuizzes}/${m.totalChapterQuizzes}`;
+    }
+
+    function renderTopChapterTabs() {
+      const container = document.getElementById('topChapterTabs');
+      if (!container) return;
+
+      container.innerHTML = COURSE_DATA.map((ch) => {
+        const isActive = ch.id === appState.activeChapterId;
+        const chScore = getChapterQuizScore(ch);
+        return `
+          <button
+            type="button"
+            data-select-chapter="${ch.id}"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-2 shrink-0 ${
+              isActive
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            <span>${ch.shortTitle}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+              isActive ? 'bg-indigo-500/80 text-white' : 'bg-slate-100 text-slate-600'
+            }">${chScore.correct}/${chScore.total}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSidebarNav() {
+      const nav = document.getElementById('sidebarNav');
+      if (!nav) return;
+
+      nav.innerHTML = COURSE_DATA.map((ch) => {
+        const isCurrentChapter = ch.id === appState.activeChapterId;
+        const chScore = getChapterQuizScore(ch);
+
+        const subHtml = ch.subtopics
+          .map((sub) => {
+            const isSubActive = isCurrentChapter && appState.activeView === 'subtopic' && appState.activeSubtopicId === sub.id;
+            const sScore = getSubQuizScore(sub);
+            const isDone = Boolean(appState.readSubtopics[sub.id]) || sScore.answered === sScore.total;
+
+            return `
+              <button
+                type="button"
+                data-nav-sub="${ch.id}::${sub.id}"
+                class="w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+                  isSubActive
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                }"
+              >
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold ${
+                    isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'
+                  }">${isDone ? '✓' : '•'}</span>
+                  <span class="truncate">${sub.title}</span>
+                </span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">
+                  ${sScore.correct}/${sScore.total}
+                </span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const caseStudyButtonHtml = ch.caseStudy
+          ? `
+            <button
+              type="button"
+              data-nav-case="${ch.id}"
+              class="w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+                isCurrentChapter && appState.activeView === 'casestudy'
+                  ? 'bg-amber-50 text-amber-800 font-semibold border border-amber-200'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }"
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[10px] font-bold shrink-0">★</span>
+                <span class="truncate">Studi Kasus Data &amp; Informasi</span>
+              </span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100/80 text-amber-800 shrink-0">Lab</span>
+            </button>
+          `
+          : '';
+
+        const chapterQuizBtnHtml = `
+          <button
+            type="button"
+            data-nav-chquiz="${ch.id}"
+            class="w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+              isCurrentChapter && appState.activeView === 'chapterQuiz'
+                ? 'bg-violet-50 text-violet-800 font-semibold border border-violet-200'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+            }"
+          >
+            <span class="flex items-center gap-2 truncate">
+              <span class="w-4 h-4 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center text-[10px] font-bold shrink-0">Q</span>
+              <span class="truncate">Quiz Akhir Bab (10 Soal)</span>
+            </span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 shrink-0">
+              ${chScore.correct}/${chScore.total}
+            </span>
+          </button>
+        `;
+
+        return `
+          <div class="bg-white rounded-2xl border ${isCurrentChapter ? 'border-indigo-300 shadow-xs' : 'border-slate-200'} overflow-hidden">
+            <button
+              type="button"
+              data-select-chapter="${ch.id}"
+              class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left bg-slate-50/70 hover:bg-slate-100/70 transition"
+            >
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${ch.code}</div>
+                <div class="text-xs font-bold text-slate-900 truncate">${ch.title}</div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isCurrentChapter ? 'rotate-180 text-indigo-600' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="${isCurrentChapter ? 'block' : 'hidden'} p-2 space-y-1 border-t border-slate-100">
+              ${subHtml}
+              ${caseStudyButtonHtml}
+              ${chapterQuizBtnHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChapterHeaderCard(chapter) {
+      const chScore = getChapterQuizScore(chapter);
+      return `
+        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/15 text-xs font-bold tracking-wide">
+              ${chapter.code} • Informatika Kelas X
+            </span>
+            <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-lg">
+              Skor Quiz Akhir Bab: <strong>${chScore.correct}/${chScore.total}</strong>
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-2">${chapter.title}</h2>
+          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed mb-4">${chapter.description}</p>
+
+          <!-- Sub-navigation pills inside active chapter -->
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-white/15">
+            ${chapter.subtopics
+              .map((sub, idx) => {
+                const active = appState.activeView === 'subtopic' && appState.activeSubtopicId === sub.id;
+                return `
+                  <button
+                    type="button"
+                    data-nav-sub="${chapter.id}::${sub.id}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                      active
+                        ? 'bg-white text-indigo-700 shadow-xs'
+                        : 'bg-white/10 text-white hover:bg-white/20'
+                    }"
+                  >
+                    ${idx + 1}. ${sub.title}
+                  </button>
+                `;
+              })
+              .join('')}
+            ${
+              chapter.caseStudy
+                ? `
+                  <button
+                    type="button"
+                    data-nav-case="${chapter.id}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                      appState.activeView === 'casestudy'
+                        ? 'bg-amber-300 text-slate-900 shadow-xs'
+                        : 'bg-amber-400/20 text-amber-100 hover:bg-amber-400/30'
+                    }"
+                  >
+                    ★ Studi Kasus
+                  </button>
+                `
+                : ''
+            }
+            <button
+              type="button"
+              data-nav-chquiz="${chapter.id}"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                appState.activeView === 'chapterQuiz'
+                  ? 'bg-emerald-300 text-slate-900 shadow-xs'
+                  : 'bg-emerald-400/20 text-emerald-100 hover:bg-emerald-400/30'
+              }"
+            >
+              Quiz Akhir Bab (10 Soal)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSubtopicView(chapter, subtopic) {
+      const subIdx = chapter.subtopics.findIndex((s) => s.id === subtopic.id);
+      const nextSub = chapter.subtopics[subIdx + 1];
+      const score = getSubQuizScore(subtopic);
+      const userAnswers = appState.subQuizAnswers[subtopic.id] || {};
+      const isMarkedRead = Boolean(appState.readSubtopics[subtopic.id]);
+
+      const quizHtml = subtopic.quiz
+        .map((qItem, qIdx) => {
+          const chosen = userAnswers[qIdx];
+          const hasAnswered = typeof chosen === 'number';
+          const isCorrect = hasAnswered && chosen === qItem.answer;
+
+          const optionsHtml = qItem.options
+            .map((optText, optIdx) => {
+              let btnStyle = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700';
+              if (hasAnswered) {
+                if (optIdx === qItem.answer) {
+                  btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                } else if (optIdx === chosen && !isCorrect) {
+                  btnStyle = 'border-rose-500 bg-rose-50 text-rose-900';
+                } else {
+                  btnStyle = 'border-slate-200 bg-slate-50/70 text-slate-500';
+                }
+              }
+
+              const letter = ['A', 'B', 'C', 'D'][optIdx] || String(optIdx + 1);
+              return `
+                <button
+                  type="button"
+                  data-subquiz-answer="${subtopic.id}::${qIdx}::${optIdx}"
+                  class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 ${btnStyle}"
+                >
+                  <span class="w-6 h-6 rounded-lg border border-current/25 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    ${letter}
+                  </span>
+                  <span class="flex-1 leading-relaxed">${optText}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          const feedbackHtml = hasAnswered
+            ? `
+              <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm border ${
+                isCorrect
+                  ? 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
+                  : 'bg-rose-50/90 border-rose-200 text-rose-900'
+              }">
+                <div class="font-bold mb-1">
+                  ${isCorrect ? '✓ Jawaban Benar!' : '✗ Kurang Tepat'}
+                </div>
+                <p class="leading-relaxed">${qItem.explanation}</p>
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-bold text-indigo-600 mb-1">Soal ${qIdx + 1} dari ${subtopic.quiz.length}</div>
+              <p class="text-sm font-semibold text-slate-900 mb-3 leading-relaxed">${qItem.q}</p>
+              <div class="space-y-2">${optionsHtml}</div>
+              ${feedbackHtml}
+            </div>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Rangkuman Sub-Materi Card -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                ${subtopic.badge}
+              </span>
+              <button
+                type="button"
+                data-toggle-read="${subtopic.id}"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+                  isMarkedRead
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                }"
+              >
+                <span>${isMarkedRead ? '✓ Sudah Dipelajari' : 'Tandai Selesai Dibaca'}</span>
+              </button>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">${subtopic.title}</h3>
+
+            <div class="space-y-3 text-sm text-slate-700 leading-relaxed mb-5">
+              ${subtopic.summary.map((point) => `<p class="flex items-start gap-2.5"><span class="text-indigo-600 font-bold mt-0.5">•</span><span>${point}</span></p>`).join('')}
+            </div>
+
+            <!-- Analogi / Contoh dari PDF -->
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4">
+              <div class="text-xs font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                <span>💡</span>
+                <span>${subtopic.analogy.title}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${subtopic.analogy.text}</p>
+            </div>
+          </section>
+
+          <!-- Quiz Sub-Materi (3 Soal) -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900">Quiz Sub-Materi (3 Soal)</h4>
+                <p class="text-xs text-slate-500">Pilih jawaban untuk melihat umpan balik langsung dan pembahasannya.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800">
+                  Skor: ${score.correct} / ${score.total}
+                </span>
+                <button
+                  type="button"
+                  data-reset-subquiz="${subtopic.id}"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition"
+                >
+                  Ulangi
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${quizHtml}
+            </div>
+
+            <!-- Next Step Action Bar -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-slate-500">
+                Terjawab: <strong>${score.answered}/${score.total}</strong> soal
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${
+                  nextSub
+                    ? `
+                      <button
+                        type="button"
+                        data-nav-sub="${chapter.id}::${nextSub.id}"
+                        class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+                      >
+                        Lanjut ke: ${nextSub.title} →
+                      </button>
+                    `
+                    : chapter.caseStudy
+                    ? `
+                      <button
+                        type="button"
+                        data-nav-case="${chapter.id}"
+                        class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold shadow-xs transition"
+                      >
+                        Lanjut ke Studi Kasus →
+                      </button>
+                    `
+                    : `
+                      <button
+                        type="button"
+                        data-nav-chquiz="${chapter.id}"
+                        class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+                      >
+                        Kerjakan Quiz Akhir Bab (10 Soal) →
+                      </button>
+                    `
+                }
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCaseStudyView(chapter) {
+      const cs = chapter.caseStudy;
+      if (!cs) return '';
+
+      const checkedCount = cs.checklistItems.filter((item) => Boolean(appState.caseStudy.checked[item.id])).length;
+      const showDisc = Boolean(appState.caseStudy.showDiscussion);
+
+      const checklistHtml = cs.checklistItems
+        .map((item) => {
+          const isChecked = Boolean(appState.caseStudy.checked[item.id]);
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl border ${
+              isChecked ? 'border-emerald-300 bg-emerald-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'
+            } cursor-pointer transition">
+              <input
+                type="checkbox"
+                data-case-check="${item.id}"
+                ${isChecked ? 'checked' : ''}
+                class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              />
+              <span class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.label}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      const questionsHtml = cs.questions
+        .map((q) => {
+          const val = appState.caseStudy.notes[q.id] || '';
+          return `
+            <div class="space-y-1.5">
+              <label for="${q.id}" class="block text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${q.label}</label>
+              <textarea
+                id="${q.id}"
+                rows="3"
+                data-case-note="${q.id}"
+                placeholder="${q.placeholder}"
+                class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs sm:text-sm text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
+              >${val}</textarea>
+            </div>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">
+                ${cs.scenarioBadge}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">
+                Ceklist selesai: <strong class="text-slate-800">${checkedCount}/${cs.checklistItems.length}</strong>
+              </span>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">${cs.title}</h3>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              ${cs.context}
+            </div>
+          </section>
+
+          <!-- Form Ceklist Validitas Interaktif & Analisis -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+            <div>
+              <h4 class="text-base font-bold text-slate-900 mb-1">Form Ceklist Validitas &amp; Investigasi</h4>
+              <p class="text-xs text-slate-500">Centang setiap poin investigasi yang sudah kamu lakukan pada kasus di atas.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${checklistHtml}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-4">
+              <h4 class="text-base font-bold text-slate-900">Catatan Analisis Pelajar</h4>
+              ${questionsHtml}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                id="toggleDiscussionBtn"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-2"
+              >
+                <span>${showDisc ? 'Sembunyikan Pembahasan Studi Kasus' : 'Lihat Pembahasan Studi Kasus'}</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav-chquiz="${chapter.id}"
+                class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+              >
+                Lanjut ke Quiz Akhir Bab (10 Soal) →
+              </button>
+            </div>
+
+            ${
+              showDisc
+                ? `
+                  <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 animate-fade-in">
+                    <div class="text-sm font-bold text-emerald-950 mb-2 flex items-center gap-2">
+                      <span>✓</span>
+                      <span>Pembahasan Resmi Studi Kasus</span>
+                    </div>
+                    ${cs.discussion}
+                  </div>
+                `
+                : ''
+            }
+          </section>
+        </div>
+      `;
+    }
+
+    function renderChapterQuizView(chapter) {
+      const score = getChapterQuizScore(chapter);
+      const userAnswers = appState.chapterQuizAnswers[chapter.id] || {};
+      const allAnswered = score.answered === score.total;
+      const pct = Math.round((score.correct / score.total) * 100);
+
+      const questionsHtml = chapter.chapterQuiz
+        .map((qItem, qIdx) => {
+          const chosen = userAnswers[qIdx];
+          const hasAnswered = typeof chosen === 'number';
+          const isCorrect = hasAnswered && chosen === qItem.answer;
+
+          const opts = qItem.options
+            .map((optText, optIdx) => {
+              let cls = 'border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50/40 text-slate-700';
+              if (hasAnswered) {
+                if (optIdx === qItem.answer) {
+                  cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                } else if (optIdx === chosen && !isCorrect) {
+                  cls = 'border-rose-500 bg-rose-50 text-rose-900';
+                } else {
+                  cls = 'border-slate-200 bg-slate-50/60 text-slate-500';
+                }
+              }
+              const letter = ['A', 'B', 'C', 'D'][optIdx] || String(optIdx + 1);
+              return `
+                <button
+                  type="button"
+                  data-chquiz-answer="${chapter.id}::${qIdx}::${optIdx}"
+                  class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 ${cls}"
+                >
+                  <span class="w-6 h-6 rounded-lg border border-current/25 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    ${letter}
+                  </span>
+                  <span class="flex-1 leading-relaxed">${optText}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          const expBox = hasAnswered
+            ? `
+              <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm border ${
+                isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'
+              }">
+                <div class="font-bold mb-0.5">${isCorrect ? '✓ Benar' : '✗ Kurang Tepat'}</div>
+                <p class="leading-relaxed">${qItem.explanation}</p>
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-violet-700">Soal ${qIdx + 1} dari ${chapter.chapterQuiz.length}</span>
+                ${
+                  hasAnswered
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                      }">${isCorrect ? '+1 Poin' : '0 Poin'}</span>`
+                    : `<span class="text-[11px] font-medium text-slate-400">Belum dijawab</span>`
+                }
+              </div>
+              <p class="text-sm font-semibold text-slate-900 mb-3 leading-relaxed">${qItem.q}</p>
+              <div class="space-y-2">${opts}</div>
+              ${expBox}
+            </div>
+          `;
+        })
+        .join('');
+
+      // Cari bab berikutnya jika ada
+      const chIdx = COURSE_DATA.findIndex((c) => c.id === chapter.id);
+      const nextChapter = COURSE_DATA[chIdx + 1];
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Rekap Skor Akhir Bab -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900">
+                  Evaluasi Akhir Bab • 10 Soal
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">Quiz Akhir ${chapter.code}: ${chapter.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Terjawab <strong>${score.answered}/${score.total}</strong> soal • Skor saat ini <strong>${score.correct}/${score.total}</strong> (${pct}%)
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="px-4 py-2.5 rounded-2xl bg-violet-50 border border-violet-200 text-center">
+                  <div class="text-[10px] font-bold uppercase text-violet-600">Nilai Bab</div>
+                  <div class="text-xl font-extrabold text-violet-900">${allAnswered ? pct : '-'}<span class="text-xs font-semibold">${allAnswered ? '%' : ''}</span></div>
+                </div>
+                <button
+                  type="button"
+                  data-reset-chquiz="${chapter.id}"
+                  class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                >
+                  Ulangi Kuis
+                </button>
+              </div>
+            </div>
+
+            ${
+              allAnswered
+                ? `
+                  <div class="mt-4 p-3.5 rounded-xl border ${
+                    pct >= 75
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                      : 'bg-amber-50 border-amber-200 text-amber-900'
+                  } text-xs sm:text-sm font-medium">
+                    ${
+                      pct >= 75
+                        ? `Hebat! Kamu meraih ${score.correct} dari ${score.total} jawaban benar pada ${chapter.code}. Pemahamanmu sudah sangat solid!`
+                        : `Kamu meraih ${score.correct} dari ${score.total} jawaban benar. Coba tinjau kembali pembahasan tiap soal atau rangkuman sub-materi agar makin mantap.`
+                    }
+                  </div>
+                `
+                : ''
+            }
+          </section>
+
+          <!-- Daftar 10 Soal -->
+          <section class="space-y-4">
+            ${questionsHtml}
+          </section>
+
+          <!-- Navigasi Bab Berikutnya -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              data-nav-sub="${chapter.id}::${chapter.subtopics[0].id}"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition"
+            >
+              ← Kembali ke Rangkuman ${chapter.code}
+            </button>
+
+            ${
+              nextChapter
+                ? `
+                  <button
+                    type="button"
+                    data-select-chapter="${nextChapter.id}"
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+                  >
+                    Lanjut ke ${nextChapter.code}: ${nextChapter.title} →
+                  </button>
+                `
+                : `
+                  <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+                    ✓ Kamu telah mencapai akhir seluruh bab Semester Ganjil!
+                  </span>
+                `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMainContent() {
+      const main = document.getElementById('mainContent');
+      if (!main) return;
+
+      const chapter = COURSE_DATA.find((c) => c.id === appState.activeChapterId) || COURSE_DATA[0];
+      appState.activeChapterId = chapter.id;
+
+      let bodyHtml = '';
+      if (appState.activeView === 'casestudy' && chapter.caseStudy) {
+        bodyHtml = renderCaseStudyView(chapter);
+      } else if (appState.activeView === 'chapterQuiz') {
+        bodyHtml = renderChapterQuizView(chapter);
+      } else {
+        const subtopic =
+          chapter.subtopics.find((s) => s.id === appState.activeSubtopicId) || chapter.subtopics[0];
+        appState.activeSubtopicId = subtopic.id;
+        appState.activeView = 'subtopic';
+        bodyHtml = renderSubtopicView(chapter, subtopic);
+      }
+
+      main.innerHTML = `
+        ${renderChapterHeaderCard(chapter)}
+        ${bodyHtml}
+      `;
+    }
+
+    function renderAll() {
+      renderProgressUI();
+      renderTopChapterTabs();
+      renderSidebarNav();
+      renderMainContent();
+      saveState();
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS (DELEGASI, MOBILE DRAWER, RESET)
+     * =========================================================================
+     */
+    function openMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.remove('-translate-x-full');
+      if (bd) bd.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.add('-translate-x-full');
+      if (bd) bd.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, [data-select-chapter], [data-nav-sub], [data-nav-case], [data-nav-chquiz], [data-subquiz-answer], [data-chquiz-answer], [data-toggle-read], [data-reset-subquiz], [data-reset-chquiz]');
+      if (!target) return;
+
+      // Pilih Bab
+      if (target.dataset.selectChapter) {
+        const chId = target.dataset.selectChapter;
+        const ch = COURSE_DATA.find((c) => c.id === chId);
+        if (ch) {
+          appState.activeChapterId = ch.id;
+          appState.activeSubtopicId = ch.subtopics[0].id;
+          appState.activeView = 'subtopic';
+          closeMobileSidebar();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      // Pilih Sub-materi
+      if (target.dataset.navSub) {
+        const [chId, subId] = target.dataset.navSub.split('::');
+        const ch = COURSE_DATA.find((c) => c.id === chId);
+        if (ch) {
+          appState.activeChapterId = ch.id;
+          appState.activeSubtopicId = subId;
+          appState.activeView = 'subtopic';
+          closeMobileSidebar();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      // Pilih Studi Kasus
+      if (target.dataset.navCase) {
+        appState.activeChapterId = target.dataset.navCase;
+        appState.activeView = 'casestudy';
+        closeMobileSidebar();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Pilih Quiz Akhir Bab
+      if (target.dataset.navChquiz) {
+        appState.activeChapterId = target.dataset.navChquiz;
+        appState.activeView = 'chapterQuiz';
+        closeMobileSidebar();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Tandai Selesai Dibaca
+      if (target.dataset.toggleRead) {
+        const subId = target.dataset.toggleRead;
+        appState.readSubtopics[subId] = !appState.readSubtopics[subId];
+        renderAll();
+        showToast(appState.readSubtopics[subId] ? 'Sub-materi ditandai selesai dibaca.' : 'Status selesai dibaca dilepas.');
+        return;
+      }
+
+      // Jawab Quiz Sub-materi (3 soal)
+      if (target.dataset.subquizAnswer) {
+        const [subId, qIdxStr, optIdxStr] = target.dataset.subquizAnswer.split('::');
+        const qIdx = Number(qIdxStr);
+        const optIdx = Number(optIdxStr);
+        if (!appState.subQuizAnswers[subId]) appState.subQuizAnswers[subId] = {};
+        appState.subQuizAnswers[subId][qIdx] = optIdx;
+        appState.readSubtopics[subId] = true;
+        renderAll();
+
+        // Cek benar/salah untuk toast singkat
+        const subObj = COURSE_DATA.flatMap((c) => c.subtopics).find((s) => s.id === subId);
+        if (subObj && subObj.quiz[qIdx]) {
+          const ok = subObj.quiz[qIdx].answer === optIdx;
+          showToast(ok ? 'Jawaban benar! Pembahasan ditampilkan.' : 'Jawaban belum tepat, cek penjelasan di bawah soal.', ok);
+        }
+        return;
+      }
+
+      // Ulangi Quiz Sub-materi
+      if (target.dataset.resetSubquiz) {
+        const subId = target.dataset.resetSubquiz;
+        delete appState.subQuizAnswers[subId];
+        renderAll();
+        showToast('Quiz sub-materi direset.');
+        return;
+      }
+
+      // Jawab Quiz Akhir Bab (10 soal)
+      if (target.dataset.chquizAnswer) {
+        const [chId, qIdxStr, optIdxStr] = target.dataset.chquizAnswer.split('::');
+        const qIdx = Number(qIdxStr);
+        const optIdx = Number(optIdxStr);
+        if (!appState.chapterQuizAnswers[chId]) appState.chapterQuizAnswers[chId] = {};
+        appState.chapterQuizAnswers[chId][qIdx] = optIdx;
+        renderAll();
+        return;
+      }
+
+      // Ulangi Quiz Akhir Bab
+      if (target.dataset.resetChquiz) {
+        const chId = target.dataset.resetChquiz;
+        delete appState.chapterQuizAnswers[chId];
+        renderAll();
+        showToast('Quiz akhir bab direset.');
+        return;
+      }
+
+      // Toggle Pembahasan Studi Kasus
+      if (target.id === 'toggleDiscussionBtn') {
+        appState.caseStudy.showDiscussion = !appState.caseStudy.showDiscussion;
+        renderAll();
+        return;
+      }
+    });
+
+    // Delegasi untuk checkbox dan catatan studi kasus
+    document.addEventListener('change', (e) => {
+      const chk = e.target.closest('[data-case-check]');
+      if (chk) {
+        appState.caseStudy.checked[chk.dataset.caseCheck] = chk.checked;
+        renderProgressUI();
+        saveState();
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const note = e.target.closest('[data-case-note]');
+      if (note) {
+        appState.caseStudy.notes[note.dataset.caseNote] = note.value;
+        renderProgressUI();
+        saveState();
+      }
+    });
+
+    // Mobile drawer buttons
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn')?.addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop')?.addEventListener('click', closeMobileSidebar);
+
+    // Reset semua progress (dua kali klik konfirmasi aman tanpa alert/confirm)
+    let resetArmed = false;
+    document.getElementById('resetProgressBtn')?.addEventListener('click', () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        showToast('Klik "Reset" sekali lagi dalam 3 detik untuk menghapus semua progress & skor.', false);
+        setTimeout(() => {
+          resetArmed = false;
+        }, 3000);
+        return;
+      }
+      resetArmed = false;
+      localStorage.removeItem(STORAGE_KEY);
+      appState = getDefaultState();
+      renderAll();
+      showToast('Semua progress dan skor kuis telah direset.');
+    });
+
+    // Inisialisasi pertama saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
